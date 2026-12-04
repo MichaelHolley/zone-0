@@ -4,8 +4,7 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'friday'
+      interval: 'monthly'
       time: '00:00'
       timezone: 'Etc/UTC'
     versioning-strategy: increase
@@ -29,8 +28,7 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'friday'
+      interval: 'monthly'
       time: '00:00'
       timezone: 'Etc/UTC'
     cooldown:
