@@ -7,10 +7,7 @@ export const variables = defineEnvVars({
 	},
 	AUTH_PASSWORD: {
 		description: 'Shared password for signing in to the dashboard; changing it signs everyone out',
-		schema: (value) => {
-			if (!value) throw new Error('AUTH_PASSWORD must be set');
-			return value;
-		}
+		schema: (value) => value || undefined
 	},
 	DATA_DIR: {
 		description: 'Directory for the local SQLite store of synced Garmin data',

@@ -12,8 +12,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (authenticated && onLogin) redirect(303, '/');
 	if (authenticated || onLogin) return resolve(event);
 
-	if (event.isRemoteRequest || event.request.method !== 'GET') {
-		return new Response('Unauthorized', { status: 401 });
-	}
+	// A redirect thrown here isn't followed by remote function clients, so `hooks.client.ts` handles the 401
+	if (event.isRemoteRequest) return new Response('Unauthorized', { status: 401 });
 	redirect(303, LOGIN_PATH);
 };

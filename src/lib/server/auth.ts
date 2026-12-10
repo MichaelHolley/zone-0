@@ -1,12 +1,22 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 import { AUTH_PASSWORD } from '$app/env/private';
 
 export const AUTH_COOKIE = 'zone0_token';
 export const TOKEN_MAX_AGE = 60 * 60 * 24 * 30;
 
-/** Creates an HMAC signature keyed with the password, so changing it revokes every issued token. */
+let signingKey: Buffer | undefined;
+
+/** Derives the key with scrypt so a leaked token can't be brute-forced offline at HMAC speed. */
+function getSigningKey() {
+	if (!AUTH_PASSWORD) throw new Error('AUTH_PASSWORD must be set');
+
+	signingKey ??= scryptSync(AUTH_PASSWORD, 'zone-0-auth', 32);
+	return signingKey;
+}
+
+/** Creates an HMAC signature keyed from the password, so changing it revokes every issued token. */
 function sign(value: string) {
-	return createHmac('sha256', AUTH_PASSWORD).update(value).digest('base64url');
+	return createHmac('sha256', getSigningKey()).update(value).digest('base64url');
 }
 
 /** Compares two strings in constant time to avoid leaking matches through timing. */
