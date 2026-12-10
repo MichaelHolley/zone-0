@@ -37,7 +37,9 @@
 	const { runs, zones } = $derived(await getRunning());
 	const totalDistance = $derived(sum(runs.map((run) => run.distance)));
 	const totalSeconds = $derived(sum(runs.map((run) => run.movingSeconds)));
-	const treadmillCount = $derived(runs.filter((run) => run.kind === 'Treadmill').length);
+	const treadmillRuns = $derived(runs.filter((run) => run.kind === 'Treadmill'));
+	const treadmillDistance = $derived(sum(treadmillRuns.map((run) => run.distance)));
+	const treadmillSeconds = $derived(sum(treadmillRuns.map((run) => run.movingSeconds)));
 	const averageHeartRate = $derived(
 		average(runs.map((run) => run.heartRate).filter((hr) => hr != null))
 	);
@@ -52,10 +54,14 @@
 {:else}
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 		<Tile label="Runs" value={formatNumber(runs.length)}>
-			{#snippet detail()}{treadmillCount} on a treadmill{/snippet}
+			{#snippet detail()}{treadmillRuns.length} on a treadmill{/snippet}
 		</Tile>
-		<Tile label="Distance" value={formatDistance(totalDistance, system)} />
-		<Tile label="Time running" value={formatDuration(totalSeconds)} />
+		<Tile label="Distance" value={formatDistance(totalDistance, system)}>
+			{#snippet detail()}{formatDistance(treadmillDistance, system)} on a treadmill{/snippet}
+		</Tile>
+		<Tile label="Time running" value={formatDuration(totalSeconds)}>
+			{#snippet detail()}{formatDuration(treadmillSeconds)} on a treadmill{/snippet}
+		</Tile>
 		<Tile
 			label="Average pace"
 			value={totalDistance > 0 ? formatPace(totalSeconds, totalDistance, system) : '-'}
