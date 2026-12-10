@@ -32,7 +32,7 @@ The spec lives at `src/lib/server/garmin/openapi.json`. After updating it, regen
 
 ## Deployment
 
-The app has no authentication of its own. It is expected to run behind a basic auth middleware (e.g. a reverse proxy), so don't add login or auth handling to the app.
+The app protects every page with a single shared password (`AUTH_PASSWORD`, no usernames). `src/hooks.server.ts` checks a 30-day signed token (cookie or `Authorization: Bearer`) and redirects to `/login` otherwise. Keep it that simple: no accounts, refresh tokens or sessions store.
 
 ## Git
 

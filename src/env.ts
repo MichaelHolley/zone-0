@@ -5,6 +5,10 @@ export const variables = defineEnvVars({
 		description: 'Garmin Connect Personal API key, exchanged for short-lived access tokens',
 		schema: (value) => value?.trim() || undefined
 	},
+	AUTH_PASSWORD: {
+		description: 'Shared password for signing in to the dashboard; changing it signs everyone out',
+		schema: (value) => value || undefined
+	},
 	DATA_DIR: {
 		description: 'Directory for the local SQLite store of synced Garmin data',
 		schema: (value) => value?.trim() || 'data'
