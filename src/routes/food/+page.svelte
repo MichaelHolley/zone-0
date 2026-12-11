@@ -8,9 +8,12 @@
 	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
 	import PepperIcon from 'phosphor-svelte/lib/PepperIcon';
 	import PlantIcon from 'phosphor-svelte/lib/PlantIcon';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PillToggle from '#lib/components/PillToggle.svelte';
-	import { BENEFITS, FOODS, type BenefitId, type Food } from '#lib/food.js';
+	import { BENEFITS, FOODS, LANGS, type BenefitId, type Food, type Lang } from '#lib/food.js';
 
 	const icons = {
 		muscle: BarbellIcon,
@@ -24,10 +27,55 @@
 		spices: PepperIcon
 	} satisfies Record<BenefitId, unknown>;
 
-	const titles = Object.fromEntries(BENEFITS.map((b) => [b.id, b.title])) as Record<
-		BenefitId,
-		string
-	>;
+	const copy = {
+		en: {
+			title: 'Food',
+			ogTitle: 'Food for training and health',
+			description: 'Foods and ingredients grouped by what they do for the body.',
+			language: 'Language',
+			diet: 'Diet',
+			all: 'All foods',
+			veganOnly: 'Vegan only',
+			benefits: 'Benefits',
+			vegan: 'Vegan',
+			alsoGoodFor: 'Also good for',
+			disclaimer:
+				'General nutrition information, not medical advice. Protein values are typical for the food as eaten and vary by brand.'
+		},
+		de: {
+			title: 'Ernährung',
+			ogTitle: 'Ernährung für Training und Gesundheit',
+			description: 'Lebensmittel und Zutaten, sortiert nach dem, was sie für den Körper tun.',
+			language: 'Sprache',
+			diet: 'Ernährungsweise',
+			all: 'Alle Lebensmittel',
+			veganOnly: 'Nur vegan',
+			benefits: 'Wirkungen',
+			vegan: 'Vegan',
+			alsoGoodFor: 'Auch gut für',
+			disclaimer:
+				'Allgemeine Ernährungsinformationen, keine medizinische Beratung. Proteinwerte sind typisch für das verzehrfertige Lebensmittel und variieren je nach Marke.'
+		}
+	} satisfies Record<Lang, Record<string, string>>;
+
+	const lang = $derived<Lang>(page.url.searchParams.get('lang') === 'de' ? 'de' : 'en');
+	const t = $derived(copy[lang]);
+
+	function setLang(next: Lang) {
+		goto(next === 'de' ? resolve('/food?lang=de') : resolve('/food'), {
+			replace: true,
+			reset: false
+		});
+	}
+
+	$effect(() => {
+		document.documentElement.lang = lang;
+		return () => (document.documentElement.lang = 'en');
+	});
+
+	const titles = $derived(
+		Object.fromEntries(BENEFITS.map((b) => [b.id, b.title[lang]])) as Record<BenefitId, string>
+	);
 
 	const diets = ['all', 'vegan'] as const;
 	let diet = $state<(typeof diets)[number]>('all');
@@ -49,28 +97,34 @@
 	function otherBenefits(food: Food, current: BenefitId) {
 		return (Object.keys(food.benefits) as BenefitId[]).filter((id) => id !== current);
 	}
-
-	const description = 'Foods and ingredients grouped by what they do for the body.';
 </script>
 
 <svelte:head>
-	<title>Food | zone-0</title>
-	<meta name="description" content={description} />
-	<meta property="og:title" content="Food for training and health" />
-	<meta property="og:description" content={description} />
+	<title>{t.title} | zone-0</title>
+	<meta name="description" content={t.description} />
+	<meta property="og:title" content={t.ogTitle} />
+	<meta property="og:description" content={t.description} />
 	<meta property="og:type" content="website" />
 </svelte:head>
 
-<PageHeader title="Food" subtitle={description} />
+<PageHeader title={t.title} subtitle={t.description} />
 
 <div class="-mt-4 mb-14 space-y-4">
-	<PillToggle
-		options={diets}
-		bind:value={diet}
-		label={(option) => (option === 'all' ? 'All foods' : 'Vegan only')}
-		ariaLabel="Diet"
-	/>
-	<nav aria-label="Benefits">
+	<div class="flex flex-wrap items-center justify-between gap-2">
+		<PillToggle
+			options={diets}
+			bind:value={diet}
+			label={(option) => (option === 'all' ? t.all : t.veganOnly)}
+			ariaLabel={t.diet}
+		/>
+		<PillToggle
+			options={LANGS}
+			bind:value={() => lang, setLang}
+			label={(option) => option.toUpperCase()}
+			ariaLabel={t.language}
+		/>
+	</div>
+	<nav aria-label={t.benefits}>
 		<ul class="flex flex-wrap gap-2">
 			{#each groups as group (group.id)}
 				{@const Icon = icons[group.id]}
@@ -80,7 +134,7 @@
 						class="flex items-center gap-2 rounded-full border border-line-strong py-1.5 pr-4 pl-3 text-sm font-medium transition-colors hover:border-ink active:scale-[0.97]"
 					>
 						<Icon size={16} weight="bold" class="text-accent" />
-						{group.title}
+						{group.title[lang]}
 						<span class="text-ash tabular-nums">{group.foods.length}</span>
 					</a>
 				</li>
@@ -101,22 +155,22 @@
 				</span>
 				<div>
 					<h2 id="{group.id}-title" class="text-[22px] leading-tight font-semibold tracking-tight">
-						{group.title}
+						{group.title[lang]}
 					</h2>
-					<p class="mt-1 max-w-2xl text-[15px] text-ash">{group.lead}</p>
+					<p class="mt-1 max-w-2xl text-[15px] text-ash">{group.lead[lang]}</p>
 				</div>
 			</header>
 
 			{#if group.id === 'muscle'}
 				<ol class="gap-x-10 rounded-2xl border border-line bg-white px-5 py-2 md:columns-2">
-					{#each proteinFoods as food (food.name)}
+					{#each proteinFoods as food (food.name.en)}
 						{@const benefit = food.benefits.muscle!}
 						<li class="break-inside-avoid py-3">
 							<div class="flex items-baseline justify-between gap-4">
 								<h3 class="font-semibold">
-									{food.name}
+									{food.name[lang]}
 									{#if food.vegan && diet === 'all'}
-										<span class="ml-1 text-[13px] font-medium text-good">Vegan</span>
+										<span class="ml-1 text-[13px] font-medium text-good">{t.vegan}</span>
 									{/if}
 								</h3>
 								<p class="shrink-0 text-sm text-ash">
@@ -133,27 +187,27 @@
 								></div>
 							</div>
 							<p class="mt-2 text-sm text-ash">
-								<span class="font-medium text-ink">{benefit.nutrient}.</span>
-								{benefit.why}
+								<span class="font-medium text-ink">{benefit.nutrient[lang]}.</span>
+								{benefit.why[lang]}
 							</p>
 						</li>
 					{/each}
 				</ol>
 			{:else}
 				<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-					{#each group.foods as food (food.name)}
+					{#each group.foods as food (food.name.en)}
 						{@const benefit = food.benefits[group.id]!}
 						{@const others = otherBenefits(food, group.id)}
 						<li class="flex flex-col rounded-2xl border border-line bg-white p-5">
 							<div class="flex items-baseline justify-between gap-3 text-[13px] font-semibold">
-								<p class="tracking-wide text-accent uppercase">{benefit.nutrient}</p>
-								{#if food.vegan && diet === 'all'}<p class="text-good">Vegan</p>{/if}
+								<p class="tracking-wide text-accent uppercase">{benefit.nutrient[lang]}</p>
+								{#if food.vegan && diet === 'all'}<p class="text-good">{t.vegan}</p>{/if}
 							</div>
-							<h3 class="mt-1 text-lg font-semibold tracking-tight">{food.name}</h3>
-							<p class="mt-1.5 text-[15px] leading-snug text-ash">{benefit.why}</p>
+							<h3 class="mt-1 text-lg font-semibold tracking-tight">{food.name[lang]}</h3>
+							<p class="mt-1.5 text-[15px] leading-snug text-ash">{benefit.why[lang]}</p>
 							{#if others.length}
 								<ul
-									aria-label="Also good for"
+									aria-label={t.alsoGoodFor}
 									class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[13px] font-medium"
 								>
 									{#each others as id (id)}
@@ -176,7 +230,4 @@
 	{/each}
 </div>
 
-<p class="mt-16 border-t border-line pt-6 text-sm text-ash">
-	General nutrition information, not medical advice. Protein values are typical for the food as
-	eaten and vary by brand.
-</p>
+<p class="mt-16 border-t border-line pt-6 text-sm text-ash">{t.disclaimer}</p>

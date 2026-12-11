@@ -1,596 +1,1089 @@
+export const LANGS = ['en', 'de'] as const;
+export type Lang = (typeof LANGS)[number];
+export type Text = Record<Lang, string>;
+
 export type BenefitId =
 	'muscle' | 'fuel' | 'recovery' | 'heart' | 'gut' | 'brain' | 'bones' | 'skin' | 'spices';
 
-export type Benefit = { id: BenefitId; title: string; lead: string };
+export type Benefit = { id: BenefitId; title: Text; lead: Text };
 
 export type Food = {
-	name: string;
+	name: Text;
 	vegan: boolean;
 	/** Grams of protein per 100 g, as eaten */
 	protein?: number;
-	benefits: Partial<Record<BenefitId, { nutrient: string; why: string }>>;
+	benefits: Partial<Record<BenefitId, { nutrient: Text; why: Text }>>;
 };
 
 export const BENEFITS: Benefit[] = [
 	{
 		id: 'muscle',
-		title: 'Muscle',
-		lead: 'Protein builds back what training breaks down. Spread 1.6 g per kg of body weight across the day.'
+		title: { en: 'Muscle', de: 'Muskeln' },
+		lead: {
+			en: 'Protein builds back what training breaks down. Spread 1.6 g per kg of body weight across the day.',
+			de: 'Protein baut wieder auf, was das Training abbaut. Verteile 1,6 g pro kg Körpergewicht über den Tag.'
+		}
 	},
 	{
 		id: 'fuel',
-		title: 'Endurance fuel',
-		lead: 'Carbohydrates fill the glycogen that long rides and runs burn through.'
+		title: { en: 'Endurance fuel', de: 'Ausdauer-Energie' },
+		lead: {
+			en: 'Carbohydrates fill the glycogen that long rides and runs burn through.',
+			de: 'Kohlenhydrate füllen die Glykogenspeicher, die lange Ausfahrten und Läufe leeren.'
+		}
 	},
 	{
 		id: 'recovery',
-		title: 'Recovery',
-		lead: 'Omega-3 fats and plant polyphenols calm inflammation and soreness between sessions.'
+		title: { en: 'Recovery', de: 'Regeneration' },
+		lead: {
+			en: 'Omega-3 fats and plant polyphenols calm inflammation and soreness between sessions.',
+			de: 'Omega-3-Fette und pflanzliche Polyphenole dämpfen Entzündungen und Muskelkater zwischen den Einheiten.'
+		}
 	},
 	{
 		id: 'heart',
-		title: 'Heart and vessels',
-		lead: 'Fibre, unsaturated fats and nitrate keep cholesterol and blood pressure in check.'
+		title: { en: 'Heart and vessels', de: 'Herz und Gefäße' },
+		lead: {
+			en: 'Fibre, unsaturated fats and nitrate keep cholesterol and blood pressure in check.',
+			de: 'Ballaststoffe, ungesättigte Fette und Nitrat halten Cholesterin und Blutdruck im Rahmen.'
+		}
 	},
 	{
 		id: 'gut',
-		title: 'Gut',
-		lead: 'Live cultures add good bacteria; fibre is what keeps them fed.'
+		title: { en: 'Gut', de: 'Darm' },
+		lead: {
+			en: 'Live cultures add good bacteria; fibre is what keeps them fed.',
+			de: 'Lebende Kulturen bringen gute Bakterien mit; Ballaststoffe halten sie satt.'
+		}
 	},
 	{
 		id: 'brain',
-		title: 'Brain and mood',
-		lead: 'The brain runs on fats, choline, vitamin B12 and the flavonoids in deeply coloured plants.'
+		title: { en: 'Brain and mood', de: 'Gehirn und Stimmung' },
+		lead: {
+			en: 'The brain runs on fats, choline, vitamin B12 and the flavonoids in deeply coloured plants.',
+			de: 'Das Gehirn braucht Fette, Cholin, Vitamin B12 und die Flavonoide aus kräftig gefärbten Pflanzen.'
+		}
 	},
 	{
 		id: 'bones',
-		title: 'Bones and joints',
-		lead: 'Calcium and vitamins D and K keep bones dense; vitamin C makes the collagen in tendons.'
+		title: { en: 'Bones and joints', de: 'Knochen und Gelenke' },
+		lead: {
+			en: 'Calcium and vitamins D and K keep bones dense; vitamin C makes the collagen in tendons.',
+			de: 'Calcium und die Vitamine D und K halten die Knochen dicht; Vitamin C bildet das Kollagen in Sehnen.'
+		}
 	},
 	{
 		id: 'skin',
-		title: 'Skin',
-		lead: 'Vitamin C, vitamin E, carotenoids and zinc protect and repair skin.'
+		title: { en: 'Skin', de: 'Haut' },
+		lead: {
+			en: 'Vitamin C, vitamin E, carotenoids and zinc protect and repair skin.',
+			de: 'Vitamin C, Vitamin E, Carotinoide und Zink schützen und reparieren die Haut.'
+		}
 	},
 	{
 		id: 'spices',
-		title: 'Spices',
-		lead: 'A teaspoon adds concentrated plant compounds for almost no calories. Use them daily.'
+		title: { en: 'Spices', de: 'Gewürze' },
+		lead: {
+			en: 'A teaspoon adds concentrated plant compounds for almost no calories. Use them daily.',
+			de: 'Ein Teelöffel liefert konzentrierte Pflanzenstoffe für fast keine Kalorien. Nutze sie täglich.'
+		}
 	}
 ];
 
 export const FOODS: Food[] = [
 	{
-		name: 'Hemp seeds',
+		name: { en: 'Hemp seeds', de: 'Hanfsamen' },
 		vegan: true,
 		protein: 32,
 		benefits: {
 			muscle: {
-				nutrient: 'Complete plant protein',
-				why: 'All essential amino acids, sprinkled on anything.'
+				nutrient: { en: 'Complete plant protein', de: 'Vollständiges Pflanzenprotein' },
+				why: {
+					en: 'All essential amino acids, sprinkled on anything.',
+					de: 'Alle essenziellen Aminosäuren, passt über alles.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Chicken breast',
+		name: { en: 'Chicken breast', de: 'Hähnchenbrust' },
 		vegan: false,
 		protein: 31,
 		benefits: {
-			muscle: { nutrient: 'Lean protein', why: 'Almost pure protein with very little fat.' }
+			muscle: {
+				nutrient: { en: 'Lean protein', de: 'Mageres Protein' },
+				why: {
+					en: 'Almost pure protein with very little fat.',
+					de: 'Fast reines Protein mit sehr wenig Fett.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Pumpkin seeds',
+		name: { en: 'Pumpkin seeds', de: 'Kürbiskerne' },
 		vegan: true,
 		protein: 30,
 		benefits: {
-			muscle: { nutrient: 'Plant protein', why: 'One of the richest seeds for protein.' },
-			skin: { nutrient: 'Zinc', why: 'Zinc is needed for skin repair and wound healing.' }
+			muscle: {
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'One of the richest seeds for protein.',
+					de: 'Einer der proteinreichsten Samen überhaupt.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Zinc', de: 'Zink' },
+				why: {
+					en: 'Zinc is needed for skin repair and wound healing.',
+					de: 'Zink braucht die Haut für Reparatur und Wundheilung.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Lean beef',
+		name: { en: 'Lean beef', de: 'Mageres Rindfleisch' },
 		vegan: false,
 		protein: 26,
 		benefits: {
-			muscle: { nutrient: 'Protein, creatine', why: 'Also brings iron, zinc and vitamin B12.' }
+			muscle: {
+				nutrient: { en: 'Protein, creatine', de: 'Protein, Kreatin' },
+				why: {
+					en: 'Also brings iron, zinc and vitamin B12.',
+					de: 'Liefert dazu Eisen, Zink und Vitamin B12.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Seitan',
+		name: { en: 'Seitan', de: 'Seitan' },
 		vegan: true,
 		protein: 25,
 		benefits: {
-			muscle: { nutrient: 'Wheat protein', why: 'Meaty texture and as much protein as beef.' }
+			muscle: {
+				nutrient: { en: 'Wheat protein', de: 'Weizenprotein' },
+				why: {
+					en: 'Meaty texture and as much protein as beef.',
+					de: 'Fleischige Textur und so viel Protein wie Rind.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Canned tuna',
+		name: { en: 'Canned tuna', de: 'Thunfisch aus der Dose' },
 		vegan: false,
 		protein: 25,
 		benefits: {
-			muscle: { nutrient: 'Lean protein', why: 'Cheap, shelf-stable and ready in a minute.' }
+			muscle: {
+				nutrient: { en: 'Lean protein', de: 'Mageres Protein' },
+				why: {
+					en: 'Cheap, shelf-stable and ready in a minute.',
+					de: 'Günstig, lange haltbar und in einer Minute fertig.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Peanut butter',
+		name: { en: 'Peanut butter', de: 'Erdnussbutter' },
 		vegan: true,
 		protein: 22,
 		benefits: {
-			muscle: { nutrient: 'Plant protein', why: 'Protein and calories for hard training weeks.' }
+			muscle: {
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'Protein and calories for hard training weeks.',
+					de: 'Protein und Kalorien für harte Trainingswochen.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Salmon',
+		name: { en: 'Salmon', de: 'Lachs' },
 		vegan: false,
 		protein: 22,
 		benefits: {
-			muscle: { nutrient: 'Protein, omega-3', why: 'Protein and healthy fats in one fillet.' },
+			muscle: {
+				nutrient: { en: 'Protein, omega-3', de: 'Protein, Omega-3' },
+				why: {
+					en: 'Protein and healthy fats in one fillet.',
+					de: 'Protein und gesunde Fette in einem Filet.'
+				}
+			},
 			recovery: {
-				nutrient: 'EPA, DHA',
-				why: 'Omega-3 fats damp the inflammation hard training causes.'
+				nutrient: { en: 'EPA, DHA', de: 'EPA, DHA' },
+				why: {
+					en: 'Omega-3 fats damp the inflammation hard training causes.',
+					de: 'Omega-3-Fette dämpfen die Entzündung nach hartem Training.'
+				}
 			},
 			heart: {
-				nutrient: 'Omega-3',
-				why: 'Lowers triglycerides; two portions of oily fish a week.'
+				nutrient: { en: 'Omega-3', de: 'Omega-3' },
+				why: {
+					en: 'Lowers triglycerides; two portions of oily fish a week.',
+					de: 'Senkt die Triglyceride; zwei Portionen fetter Fisch pro Woche.'
+				}
 			},
-			brain: { nutrient: 'DHA', why: 'DHA is a main building block of brain cell membranes.' },
-			bones: { nutrient: 'Vitamin D', why: 'One of the few foods with real vitamin D.' },
-			skin: { nutrient: 'Omega-3', why: 'Helps keep the skin barrier hydrated.' }
+			brain: {
+				nutrient: { en: 'DHA', de: 'DHA' },
+				why: {
+					en: 'DHA is a main building block of brain cell membranes.',
+					de: 'DHA ist ein Hauptbaustein der Membranen von Gehirnzellen.'
+				}
+			},
+			bones: {
+				nutrient: { en: 'Vitamin D', de: 'Vitamin D' },
+				why: {
+					en: 'One of the few foods with real vitamin D.',
+					de: 'Eines der wenigen Lebensmittel mit nennenswert Vitamin D.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Omega-3', de: 'Omega-3' },
+				why: {
+					en: 'Helps keep the skin barrier hydrated.',
+					de: 'Hilft, die Hautbarriere feucht zu halten.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Tempeh',
+		name: { en: 'Tempeh', de: 'Tempeh' },
 		vegan: true,
 		protein: 20,
 		benefits: {
 			muscle: {
-				nutrient: 'Plant protein',
-				why: 'Fermented soy, firmer and higher in protein than tofu.'
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'Fermented soy, firmer and higher in protein than tofu.',
+					de: 'Fermentiertes Soja, fester und proteinreicher als Tofu.'
+				}
 			},
-			gut: { nutrient: 'Fermented soy', why: 'Fermentation makes soy easier to digest.' }
+			gut: {
+				nutrient: { en: 'Fermented soy', de: 'Fermentiertes Soja' },
+				why: {
+					en: 'Fermentation makes soy easier to digest.',
+					de: 'Die Fermentation macht Soja leichter verdaulich.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Firm tofu',
+		name: { en: 'Firm tofu', de: 'Fester Tofu' },
 		vegan: true,
 		protein: 16,
 		benefits: {
-			muscle: { nutrient: 'Complete plant protein', why: 'Soy has all essential amino acids.' },
-			bones: { nutrient: 'Calcium', why: 'Calcium-set tofu rivals milk for calcium.' }
+			muscle: {
+				nutrient: { en: 'Complete plant protein', de: 'Vollständiges Pflanzenprotein' },
+				why: {
+					en: 'Soy has all essential amino acids.',
+					de: 'Soja enthält alle essenziellen Aminosäuren.'
+				}
+			},
+			bones: {
+				nutrient: { en: 'Calcium', de: 'Calcium' },
+				why: {
+					en: 'Calcium-set tofu rivals milk for calcium.',
+					de: 'Mit Calcium gestockter Tofu kommt an Milch heran.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Eggs',
+		name: { en: 'Eggs', de: 'Eier' },
 		vegan: false,
 		protein: 13,
 		benefits: {
 			muscle: {
-				nutrient: 'Complete protein',
-				why: 'Rich in leucine, the trigger for muscle repair.'
+				nutrient: { en: 'Complete protein', de: 'Vollständiges Protein' },
+				why: {
+					en: 'Rich in leucine, the trigger for muscle repair.',
+					de: 'Reich an Leucin, dem Auslöser für den Muskelaufbau.'
+				}
 			},
-			brain: { nutrient: 'Choline', why: 'The yolk supplies choline for memory signalling.' }
+			brain: {
+				nutrient: { en: 'Choline', de: 'Cholin' },
+				why: {
+					en: 'The yolk supplies choline for memory signalling.',
+					de: 'Das Eigelb liefert Cholin für die Signale des Gedächtnisses.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Low-fat quark',
+		name: { en: 'Low-fat quark', de: 'Magerquark' },
 		vegan: false,
 		protein: 12,
 		benefits: {
-			muscle: { nutrient: 'Casein', why: 'Slow-digesting protein, a good evening snack.' }
-		}
-	},
-	{
-		name: 'Skyr',
-		vegan: false,
-		protein: 11,
-		benefits: {
-			muscle: { nutrient: 'Dairy protein', why: 'Twice the protein of regular yogurt.' },
-			gut: { nutrient: 'Live cultures', why: 'Fermented with bacteria that support digestion.' }
-		}
-	},
-	{
-		name: 'Cottage cheese',
-		vegan: false,
-		protein: 11,
-		benefits: {
-			muscle: { nutrient: 'Casein', why: 'Slow release keeps amino acids flowing for hours.' }
-		}
-	},
-	{
-		name: 'Edamame',
-		vegan: true,
-		protein: 11,
-		benefits: {
-			muscle: { nutrient: 'Plant protein', why: 'Young soybeans with fibre and folate.' }
-		}
-	},
-	{
-		name: 'Lentils',
-		vegan: true,
-		protein: 9,
-		benefits: {
-			muscle: { nutrient: 'Plant protein', why: 'Protein and fibre for very little money.' },
-			heart: {
-				nutrient: 'Fibre, potassium',
-				why: 'Regular legumes are linked to lower LDL cholesterol.'
-			},
-			gut: { nutrient: 'Prebiotic fibre', why: 'Resistant starch feeds gut bacteria.' }
-		}
-	},
-	{
-		name: 'Chickpeas',
-		vegan: true,
-		protein: 9,
-		benefits: {
-			muscle: { nutrient: 'Plant protein', why: 'Pair with grains to cover every amino acid.' },
-			gut: { nutrient: 'Fibre', why: 'Fibre that keeps digestion regular and bacteria fed.' }
-		}
-	},
-	{
-		name: 'Black beans',
-		vegan: true,
-		protein: 9,
-		benefits: {
-			muscle: { nutrient: 'Plant protein', why: 'Protein with iron and plenty of fibre.' },
-			heart: {
-				nutrient: 'Fibre, anthocyanins',
-				why: 'Fibre and dark-skin pigments that support vessels.'
+			muscle: {
+				nutrient: { en: 'Casein', de: 'Casein' },
+				why: {
+					en: 'Slow-digesting protein, a good evening snack.',
+					de: 'Langsam verdauliches Protein, ideal am Abend.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Oats',
-		vegan: true,
+		name: { en: 'Skyr', de: 'Skyr' },
+		vegan: false,
+		protein: 11,
 		benefits: {
-			fuel: { nutrient: 'Slow carbs', why: 'Steady energy before a long session.' },
-			heart: { nutrient: 'Beta-glucan', why: 'Three grams a day lowers LDL cholesterol.' },
-			gut: { nutrient: 'Beta-glucan', why: 'Soluble fibre that gut bacteria ferment.' }
+			muscle: {
+				nutrient: { en: 'Dairy protein', de: 'Milchprotein' },
+				why: {
+					en: 'Twice the protein of regular yogurt.',
+					de: 'Doppelt so viel Protein wie normaler Joghurt.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Live cultures', de: 'Lebende Kulturen' },
+				why: {
+					en: 'Fermented with bacteria that support digestion.',
+					de: 'Mit Bakterien fermentiert, die die Verdauung unterstützen.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Rice',
-		vegan: true,
+		name: { en: 'Cottage cheese', de: 'Hüttenkäse' },
+		vegan: false,
+		protein: 11,
 		benefits: {
-			fuel: { nutrient: 'Fast carbs', why: 'Easy to digest the evening before a big ride.' }
+			muscle: {
+				nutrient: { en: 'Casein', de: 'Casein' },
+				why: {
+					en: 'Slow release keeps amino acids flowing for hours.',
+					de: 'Gibt über Stunden gleichmäßig Aminosäuren ab.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Quinoa',
+		name: { en: 'Edamame', de: 'Edamame' },
+		vegan: true,
+		protein: 11,
+		benefits: {
+			muscle: {
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'Young soybeans with fibre and folate.',
+					de: 'Junge Sojabohnen mit Ballaststoffen und Folat.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Lentils', de: 'Linsen' },
+		vegan: true,
+		protein: 9,
+		benefits: {
+			muscle: {
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'Protein and fibre for very little money.',
+					de: 'Protein und Ballaststoffe für sehr wenig Geld.'
+				}
+			},
+			heart: {
+				nutrient: { en: 'Fibre, potassium', de: 'Ballaststoffe, Kalium' },
+				why: {
+					en: 'Regular legumes are linked to lower LDL cholesterol.',
+					de: 'Regelmäßig Hülsenfrüchte gehen mit niedrigerem LDL-Cholesterin einher.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Prebiotic fibre', de: 'Präbiotische Ballaststoffe' },
+				why: {
+					en: 'Resistant starch feeds gut bacteria.',
+					de: 'Resistente Stärke ernährt die Darmbakterien.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Chickpeas', de: 'Kichererbsen' },
+		vegan: true,
+		protein: 9,
+		benefits: {
+			muscle: {
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'Pair with grains to cover every amino acid.',
+					de: 'Mit Getreide kombiniert, sind alle Aminosäuren abgedeckt.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Fibre', de: 'Ballaststoffe' },
+				why: {
+					en: 'Fibre that keeps digestion regular and bacteria fed.',
+					de: 'Ballaststoffe für eine regelmäßige Verdauung und satte Bakterien.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Black beans', de: 'Schwarze Bohnen' },
+		vegan: true,
+		protein: 9,
+		benefits: {
+			muscle: {
+				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
+				why: {
+					en: 'Protein with iron and plenty of fibre.',
+					de: 'Protein mit Eisen und reichlich Ballaststoffen.'
+				}
+			},
+			heart: {
+				nutrient: { en: 'Fibre, anthocyanins', de: 'Ballaststoffe, Anthocyane' },
+				why: {
+					en: 'Fibre and dark-skin pigments that support vessels.',
+					de: 'Ballaststoffe und dunkle Schalenfarbstoffe, die die Gefäße stützen.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Oats', de: 'Haferflocken' },
 		vegan: true,
 		benefits: {
 			fuel: {
-				nutrient: 'Carbs, complete protein',
-				why: 'Fuel that also brings every essential amino acid.'
+				nutrient: { en: 'Slow carbs', de: 'Langsame Kohlenhydrate' },
+				why: {
+					en: 'Steady energy before a long session.',
+					de: 'Gleichmäßige Energie vor einer langen Einheit.'
+				}
+			},
+			heart: {
+				nutrient: { en: 'Beta-glucan', de: 'Beta-Glucan' },
+				why: {
+					en: 'Three grams a day lowers LDL cholesterol.',
+					de: 'Drei Gramm am Tag senken das LDL-Cholesterin.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Beta-glucan', de: 'Beta-Glucan' },
+				why: {
+					en: 'Soluble fibre that gut bacteria ferment.',
+					de: 'Lösliche Ballaststoffe, die Darmbakterien fermentieren.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Bananas',
+		name: { en: 'Rice', de: 'Reis' },
 		vegan: true,
 		benefits: {
-			fuel: { nutrient: 'Carbs, potassium', why: 'Gentle on the stomach in a jersey pocket.' }
+			fuel: {
+				nutrient: { en: 'Fast carbs', de: 'Schnelle Kohlenhydrate' },
+				why: {
+					en: 'Easy to digest the evening before a big ride.',
+					de: 'Leicht verdaulich am Abend vor einer langen Ausfahrt.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Dates',
+		name: { en: 'Quinoa', de: 'Quinoa' },
 		vegan: true,
 		benefits: {
-			fuel: { nutrient: 'Natural sugar', why: 'Dense, portable fuel during long efforts.' }
+			fuel: {
+				nutrient: { en: 'Carbs, complete protein', de: 'Kohlenhydrate, vollständiges Protein' },
+				why: {
+					en: 'Fuel that also brings every essential amino acid.',
+					de: 'Energie, die auch alle essenziellen Aminosäuren mitbringt.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Sweet potatoes',
+		name: { en: 'Bananas', de: 'Bananen' },
 		vegan: true,
 		benefits: {
-			fuel: { nutrient: 'Carbs', why: 'Refills glycogen with fibre and potassium.' },
-			skin: { nutrient: 'Beta-carotene', why: 'Turned into vitamin A, which renews skin cells.' }
+			fuel: {
+				nutrient: { en: 'Carbs, potassium', de: 'Kohlenhydrate, Kalium' },
+				why: {
+					en: 'Gentle on the stomach in a jersey pocket.',
+					de: 'Magenschonend, passt in jede Trikottasche.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Beetroot',
+		name: { en: 'Dates', de: 'Datteln' },
 		vegan: true,
 		benefits: {
-			fuel: { nutrient: 'Nitrate', why: 'Can lower the oxygen cost of steady efforts.' },
-			heart: { nutrient: 'Nitrate', why: 'Widens blood vessels and lowers blood pressure.' }
+			fuel: {
+				nutrient: { en: 'Natural sugar', de: 'Natürlicher Zucker' },
+				why: {
+					en: 'Dense, portable fuel during long efforts.',
+					de: 'Kompakte Energie für unterwegs bei langen Belastungen.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Tart cherries',
+		name: { en: 'Sweet potatoes', de: 'Süßkartoffeln' },
+		vegan: true,
+		benefits: {
+			fuel: {
+				nutrient: { en: 'Carbs', de: 'Kohlenhydrate' },
+				why: {
+					en: 'Refills glycogen with fibre and potassium.',
+					de: 'Füllt Glykogen auf, mit Ballaststoffen und Kalium.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Beta-carotene', de: 'Beta-Carotin' },
+				why: {
+					en: 'Turned into vitamin A, which renews skin cells.',
+					de: 'Wird zu Vitamin A, das die Hautzellen erneuert.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Beetroot', de: 'Rote Bete' },
+		vegan: true,
+		benefits: {
+			fuel: {
+				nutrient: { en: 'Nitrate', de: 'Nitrat' },
+				why: {
+					en: 'Can lower the oxygen cost of steady efforts.',
+					de: 'Kann den Sauerstoffbedarf bei gleichmäßiger Belastung senken.'
+				}
+			},
+			heart: {
+				nutrient: { en: 'Nitrate', de: 'Nitrat' },
+				why: {
+					en: 'Widens blood vessels and lowers blood pressure.',
+					de: 'Weitet die Blutgefäße und senkt den Blutdruck.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Tart cherries', de: 'Sauerkirschen' },
 		vegan: true,
 		benefits: {
 			recovery: {
-				nutrient: 'Anthocyanins',
-				why: 'Studied for less muscle soreness after hard sessions.'
+				nutrient: { en: 'Anthocyanins', de: 'Anthocyane' },
+				why: {
+					en: 'Studied for less muscle soreness after hard sessions.',
+					de: 'Untersucht für weniger Muskelkater nach harten Einheiten.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Blueberries',
-		vegan: true,
-		benefits: {
-			recovery: { nutrient: 'Anthocyanins', why: 'Antioxidants that ease exercise stress.' },
-			brain: { nutrient: 'Flavonoids', why: 'Linked to better memory in older adults.' }
-		}
-	},
-	{
-		name: 'Algae oil',
+		name: { en: 'Blueberries', de: 'Heidelbeeren' },
 		vegan: true,
 		benefits: {
 			recovery: {
-				nutrient: 'EPA, DHA',
-				why: 'Where fish get their omega-3 from, without the fish.'
+				nutrient: { en: 'Anthocyanins', de: 'Anthocyane' },
+				why: {
+					en: 'Antioxidants that ease exercise stress.',
+					de: 'Antioxidantien, die den Trainingsstress abfedern.'
+				}
 			},
-			brain: { nutrient: 'DHA', why: 'The only plant source of DHA itself.' }
-		}
-	},
-	{
-		name: 'Turmeric',
-		vegan: true,
-		benefits: {
-			spices: {
-				nutrient: 'Curcumin',
-				why: 'Anti-inflammatory; absorbs far better with black pepper and fat.'
-			},
-			recovery: {
-				nutrient: 'Curcumin',
-				why: 'Has reduced muscle soreness after hard exercise in trials.'
-			}
-		}
-	},
-	{
-		name: 'Curry powder',
-		vegan: true,
-		benefits: {
-			spices: {
-				nutrient: 'Curcumin, cumin',
-				why: 'A blend built on turmeric, cumin and coriander. Bloom it in oil.'
-			}
-		}
-	},
-	{
-		name: 'Black pepper',
-		vegan: true,
-		benefits: {
-			spices: { nutrient: 'Piperine', why: 'Multiplies how much curcumin the body absorbs.' }
-		}
-	},
-	{
-		name: 'Ginger',
-		vegan: true,
-		benefits: {
-			spices: {
-				nutrient: 'Gingerols',
-				why: 'Fresh or ground, its gingerols act against inflammation.'
-			},
-			recovery: { nutrient: 'Gingerols', why: 'Daily ginger has eased muscle pain in trials.' },
-			gut: { nutrient: 'Gingerols', why: 'Speeds stomach emptying and calms nausea.' }
-		}
-	},
-	{
-		name: 'Cinnamon',
-		vegan: true,
-		benefits: {
-			spices: {
-				nutrient: 'Cinnamaldehyde',
-				why: 'May lower blood sugar slightly. Prefer Ceylon for daily use.'
-			}
-		}
-	},
-	{
-		name: 'Chili',
-		vegan: true,
-		benefits: {
-			spices: { nutrient: 'Capsaicin', why: 'Slightly raises energy use and curbs appetite.' }
-		}
-	},
-	{
-		name: 'Rosemary',
-		vegan: true,
-		benefits: {
-			spices: {
-				nutrient: 'Rosmarinic acid',
-				why: 'In a marinade, it cuts harmful compounds from grilling.'
-			}
-		}
-	},
-	{
-		name: 'Oregano',
-		vegan: true,
-		benefits: {
-			spices: { nutrient: 'Carvacrol', why: 'One of the most antioxidant-dense dried herbs.' }
-		}
-	},
-	{
-		name: 'Saffron',
-		vegan: true,
-		benefits: {
-			spices: { nutrient: 'Crocin, safranal', why: 'A pinch a day has lifted low mood in trials.' }
-		}
-	},
-	{
-		name: 'Walnuts',
-		vegan: true,
-		benefits: {
-			heart: { nutrient: 'ALA omega-3', why: 'The only nut with a real dose of omega-3.' },
 			brain: {
-				nutrient: 'ALA, polyphenols',
-				why: 'Plant omega-3 and polyphenols that protect nerve cells.'
+				nutrient: { en: 'Flavonoids', de: 'Flavonoide' },
+				why: {
+					en: 'Linked to better memory in older adults.',
+					de: 'Mit besserem Gedächtnis im Alter verbunden.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Ground flaxseed',
+		name: { en: 'Algae oil', de: 'Algenöl' },
 		vegan: true,
 		benefits: {
-			heart: { nutrient: 'ALA, lignans', why: 'A few spoons a day lower blood pressure.' },
-			gut: { nutrient: 'Fibre', why: 'Grind it first; whole seeds pass straight through.' }
+			recovery: {
+				nutrient: { en: 'EPA, DHA', de: 'EPA, DHA' },
+				why: {
+					en: 'Where fish get their omega-3 from, without the fish.',
+					de: 'Die Omega-3-Quelle der Fische, nur ohne Fisch.'
+				}
+			},
+			brain: {
+				nutrient: { en: 'DHA', de: 'DHA' },
+				why: {
+					en: 'The only plant source of DHA itself.',
+					de: 'Die einzige pflanzliche Quelle für DHA selbst.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Chia seeds',
+		name: { en: 'Turmeric', de: 'Kurkuma' },
 		vegan: true,
 		benefits: {
-			heart: { nutrient: 'ALA, fibre', why: 'Plant omega-3 and soluble fibre in one spoon.' }
+			spices: {
+				nutrient: { en: 'Curcumin', de: 'Curcumin' },
+				why: {
+					en: 'Anti-inflammatory; absorbs far better with black pepper and fat.',
+					de: 'Entzündungshemmend; mit schwarzem Pfeffer und Fett viel besser aufgenommen.'
+				}
+			},
+			recovery: {
+				nutrient: { en: 'Curcumin', de: 'Curcumin' },
+				why: {
+					en: 'Has reduced muscle soreness after hard exercise in trials.',
+					de: 'Hat in Studien Muskelkater nach hartem Training verringert.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Extra virgin olive oil',
+		name: { en: 'Curry powder', de: 'Currypulver' },
 		vegan: true,
 		benefits: {
-			heart: { nutrient: 'Oleic acid', why: 'The core fat of the Mediterranean diet.' }
+			spices: {
+				nutrient: { en: 'Curcumin, cumin', de: 'Curcumin, Kreuzkümmel' },
+				why: {
+					en: 'A blend built on turmeric, cumin and coriander. Bloom it in oil.',
+					de: 'Eine Mischung aus Kurkuma, Kreuzkümmel und Koriander. Kurz in Öl anrösten.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Avocado',
+		name: { en: 'Black pepper', de: 'Schwarzer Pfeffer' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Piperine', de: 'Piperin' },
+				why: {
+					en: 'Multiplies how much curcumin the body absorbs.',
+					de: 'Vervielfacht, wie viel Curcumin der Körper aufnimmt.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Ginger', de: 'Ingwer' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Gingerols', de: 'Gingerole' },
+				why: {
+					en: 'Fresh or ground, its gingerols act against inflammation.',
+					de: 'Frisch oder gemahlen wirken seine Gingerole gegen Entzündungen.'
+				}
+			},
+			recovery: {
+				nutrient: { en: 'Gingerols', de: 'Gingerole' },
+				why: {
+					en: 'Daily ginger has eased muscle pain in trials.',
+					de: 'Täglich Ingwer hat in Studien Muskelschmerzen gelindert.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Gingerols', de: 'Gingerole' },
+				why: {
+					en: 'Speeds stomach emptying and calms nausea.',
+					de: 'Beschleunigt die Magenentleerung und lindert Übelkeit.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Cinnamon', de: 'Zimt' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Cinnamaldehyde', de: 'Zimtaldehyd' },
+				why: {
+					en: 'May lower blood sugar slightly. Prefer Ceylon for daily use.',
+					de: 'Kann den Blutzucker leicht senken. Für den täglichen Gebrauch besser Ceylon-Zimt.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Chili', de: 'Chili' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Capsaicin', de: 'Capsaicin' },
+				why: {
+					en: 'Slightly raises energy use and curbs appetite.',
+					de: 'Erhöht den Energieverbrauch leicht und dämpft den Appetit.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Rosemary', de: 'Rosmarin' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Rosmarinic acid', de: 'Rosmarinsäure' },
+				why: {
+					en: 'In a marinade, it cuts harmful compounds from grilling.',
+					de: 'In der Marinade senkt er Schadstoffe, die beim Grillen entstehen.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Oregano', de: 'Oregano' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Carvacrol', de: 'Carvacrol' },
+				why: {
+					en: 'One of the most antioxidant-dense dried herbs.',
+					de: 'Eines der antioxidativsten getrockneten Kräuter.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Saffron', de: 'Safran' },
+		vegan: true,
+		benefits: {
+			spices: {
+				nutrient: { en: 'Crocin, safranal', de: 'Crocin, Safranal' },
+				why: {
+					en: 'A pinch a day has lifted low mood in trials.',
+					de: 'Eine Prise am Tag hat in Studien gedrückte Stimmung gehoben.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Walnuts', de: 'Walnüsse' },
 		vegan: true,
 		benefits: {
 			heart: {
-				nutrient: 'Monounsaturated fat',
-				why: 'Swapped for saturated fat, it improves cholesterol.'
+				nutrient: { en: 'ALA omega-3', de: 'ALA-Omega-3' },
+				why: {
+					en: 'The only nut with a real dose of omega-3.',
+					de: 'Die einzige Nuss mit einer echten Portion Omega-3.'
+				}
 			},
-			skin: { nutrient: 'Vitamin E', why: 'Fat-soluble antioxidant that guards skin cells.' }
+			brain: {
+				nutrient: { en: 'ALA, polyphenols', de: 'ALA, Polyphenole' },
+				why: {
+					en: 'Plant omega-3 and polyphenols that protect nerve cells.',
+					de: 'Pflanzliches Omega-3 und Polyphenole, die Nervenzellen schützen.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Dark chocolate',
+		name: { en: 'Ground flaxseed', de: 'Geschroteter Leinsamen' },
 		vegan: true,
 		benefits: {
-			heart: { nutrient: 'Flavanols', why: 'At 70% cocoa or more, flavanols help vessels relax.' }
+			heart: {
+				nutrient: { en: 'ALA, lignans', de: 'ALA, Lignane' },
+				why: {
+					en: 'A few spoons a day lower blood pressure.',
+					de: 'Ein paar Löffel am Tag senken den Blutdruck.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Fibre', de: 'Ballaststoffe' },
+				why: {
+					en: 'Grind it first; whole seeds pass straight through.',
+					de: 'Vorher schroten; ganze Samen wandern unverdaut durch.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Kefir',
+		name: { en: 'Chia seeds', de: 'Chiasamen' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'ALA, fibre', de: 'ALA, Ballaststoffe' },
+				why: {
+					en: 'Plant omega-3 and soluble fibre in one spoon.',
+					de: 'Pflanzliches Omega-3 und lösliche Ballaststoffe in einem Löffel.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Extra virgin olive oil', de: 'Natives Olivenöl extra' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Oleic acid', de: 'Ölsäure' },
+				why: {
+					en: 'The core fat of the Mediterranean diet.',
+					de: 'Das zentrale Fett der Mittelmeerküche.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Avocado', de: 'Avocado' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Monounsaturated fat', de: 'Einfach ungesättigte Fette' },
+				why: {
+					en: 'Swapped for saturated fat, it improves cholesterol.',
+					de: 'Statt gesättigter Fette gegessen, verbessert sie das Cholesterin.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Vitamin E', de: 'Vitamin E' },
+				why: {
+					en: 'Fat-soluble antioxidant that guards skin cells.',
+					de: 'Fettlösliches Antioxidans, das die Hautzellen schützt.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Dark chocolate', de: 'Zartbitterschokolade' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Flavanols', de: 'Flavanole' },
+				why: {
+					en: 'At 70% cocoa or more, flavanols help vessels relax.',
+					de: 'Ab 70 % Kakao helfen Flavanole den Gefäßen, sich zu entspannen.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Kefir', de: 'Kefir' },
 		vegan: false,
 		benefits: {
-			gut: { nutrient: 'Probiotics', why: 'More bacterial strains than yogurt.' }
+			gut: {
+				nutrient: { en: 'Probiotics', de: 'Probiotika' },
+				why: {
+					en: 'More bacterial strains than yogurt.',
+					de: 'Mehr Bakterienstämme als Joghurt.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Sauerkraut',
+		name: { en: 'Sauerkraut', de: 'Sauerkraut' },
 		vegan: true,
 		benefits: {
-			gut: { nutrient: 'Probiotics', why: 'Buy it raw; heat kills the live cultures.' }
+			gut: {
+				nutrient: { en: 'Probiotics', de: 'Probiotika' },
+				why: {
+					en: 'Buy it raw; heat kills the live cultures.',
+					de: 'Roh kaufen; Hitze tötet die lebenden Kulturen.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Kimchi',
+		name: { en: 'Kimchi', de: 'Kimchi' },
 		vegan: false,
 		benefits: {
-			gut: { nutrient: 'Probiotics', why: 'Fermented vegetables; most recipes use fish sauce.' }
+			gut: {
+				nutrient: { en: 'Probiotics', de: 'Probiotika' },
+				why: {
+					en: 'Fermented vegetables; most recipes use fish sauce.',
+					de: 'Fermentiertes Gemüse; die meisten Rezepte nutzen Fischsauce.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Garlic and onions',
+		name: { en: 'Garlic and onions', de: 'Knoblauch und Zwiebeln' },
 		vegan: true,
 		benefits: {
-			gut: { nutrient: 'Inulin', why: 'A prebiotic fibre that feeds good bacteria.' }
+			gut: {
+				nutrient: { en: 'Inulin', de: 'Inulin' },
+				why: {
+					en: 'A prebiotic fibre that feeds good bacteria.',
+					de: 'Ein präbiotischer Ballaststoff, der gute Bakterien ernährt.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Kiwi',
+		name: { en: 'Kiwi', de: 'Kiwi' },
 		vegan: true,
 		benefits: {
-			gut: { nutrient: 'Fibre, actinidin', why: 'Two a day keep digestion regular.' },
-			skin: { nutrient: 'Vitamin C', why: 'One kiwi covers most of a day’s vitamin C.' }
+			gut: {
+				nutrient: { en: 'Fibre, actinidin', de: 'Ballaststoffe, Actinidin' },
+				why: {
+					en: 'Two a day keep digestion regular.',
+					de: 'Zwei am Tag halten die Verdauung in Schwung.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Vitamin C', de: 'Vitamin C' },
+				why: {
+					en: 'One kiwi covers most of a day’s vitamin C.',
+					de: 'Eine Kiwi deckt den Großteil des Tagesbedarfs an Vitamin C.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Nutritional yeast',
+		name: { en: 'Nutritional yeast', de: 'Hefeflocken' },
 		vegan: true,
 		benefits: {
 			brain: {
-				nutrient: 'Vitamin B12',
-				why: 'Fortified flakes supply the B12 nerves need and plants lack.'
+				nutrient: { en: 'Vitamin B12', de: 'Vitamin B12' },
+				why: {
+					en: 'Fortified flakes supply the B12 nerves need and plants lack.',
+					de: 'Angereicherte Flocken liefern das B12, das Nerven brauchen und Pflanzen fehlt.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Leafy greens',
+		name: { en: 'Leafy greens', de: 'Blattgemüse' },
 		vegan: true,
 		benefits: {
 			brain: {
-				nutrient: 'Folate, lutein',
-				why: 'A daily serving is linked to slower cognitive ageing.'
+				nutrient: { en: 'Folate, lutein', de: 'Folat, Lutein' },
+				why: {
+					en: 'A daily serving is linked to slower cognitive ageing.',
+					de: 'Eine tägliche Portion geht mit langsamerem geistigem Altern einher.'
+				}
 			},
-			bones: { nutrient: 'Vitamin K, calcium', why: 'Vitamin K helps bind calcium into bone.' }
-		}
-	},
-	{
-		name: 'Sardines',
-		vegan: false,
-		benefits: {
 			bones: {
-				nutrient: 'Calcium, vitamin D',
-				why: 'Eaten with their soft bones, a calcium source.'
+				nutrient: { en: 'Vitamin K, calcium', de: 'Vitamin K, Calcium' },
+				why: {
+					en: 'Vitamin K helps bind calcium into bone.',
+					de: 'Vitamin K hilft, Calcium in den Knochen einzubauen.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Hard cheese',
+		name: { en: 'Sardines', de: 'Sardinen' },
 		vegan: false,
 		benefits: {
-			bones: { nutrient: 'Calcium', why: '30 g of Parmesan covers a third of daily calcium.' }
-		}
-	},
-	{
-		name: 'Fortified soy milk',
-		vegan: true,
-		benefits: {
 			bones: {
-				nutrient: 'Calcium, vitamin D',
-				why: 'Matches cow’s milk for calcium when fortified.'
+				nutrient: { en: 'Calcium, vitamin D', de: 'Calcium, Vitamin D' },
+				why: {
+					en: 'Eaten with their soft bones, a calcium source.',
+					de: 'Mit den weichen Gräten gegessen eine Calciumquelle.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Tahini',
-		vegan: true,
+		name: { en: 'Hard cheese', de: 'Hartkäse' },
+		vegan: false,
 		benefits: {
-			bones: { nutrient: 'Calcium', why: 'Sesame paste with calcium; unhulled has the most.' }
+			bones: {
+				nutrient: { en: 'Calcium', de: 'Calcium' },
+				why: {
+					en: '30 g of Parmesan covers a third of daily calcium.',
+					de: '30 g Parmesan decken ein Drittel des täglichen Calciums.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Almonds',
+		name: { en: 'Fortified soy milk', de: 'Angereicherte Sojamilch' },
 		vegan: true,
 		benefits: {
 			bones: {
-				nutrient: 'Calcium, magnesium',
-				why: 'Magnesium is part of the bone mineral itself.'
+				nutrient: { en: 'Calcium, vitamin D', de: 'Calcium, Vitamin D' },
+				why: {
+					en: 'Matches cow’s milk for calcium when fortified.',
+					de: 'Angereichert so calciumreich wie Kuhmilch.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Tahini', de: 'Tahin' },
+		vegan: true,
+		benefits: {
+			bones: {
+				nutrient: { en: 'Calcium', de: 'Calcium' },
+				why: {
+					en: 'Sesame paste with calcium; unhulled has the most.',
+					de: 'Sesammus mit Calcium; ungeschält enthält es am meisten.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Almonds', de: 'Mandeln' },
+		vegan: true,
+		benefits: {
+			bones: {
+				nutrient: { en: 'Calcium, magnesium', de: 'Calcium, Magnesium' },
+				why: {
+					en: 'Magnesium is part of the bone mineral itself.',
+					de: 'Magnesium ist Teil der Knochensubstanz selbst.'
+				}
 			},
-			skin: { nutrient: 'Vitamin E', why: 'A handful covers about half a day’s vitamin E.' }
+			skin: {
+				nutrient: { en: 'Vitamin E', de: 'Vitamin E' },
+				why: {
+					en: 'A handful covers about half a day’s vitamin E.',
+					de: 'Eine Handvoll deckt etwa den halben Tagesbedarf an Vitamin E.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Red bell peppers',
+		name: { en: 'Red bell peppers', de: 'Rote Paprika' },
 		vegan: true,
 		benefits: {
-			bones: { nutrient: 'Vitamin C', why: 'Tendons and cartilage need it to make collagen.' },
-			skin: { nutrient: 'Vitamin C', why: 'More vitamin C than an orange, for skin collagen.' }
+			bones: {
+				nutrient: { en: 'Vitamin C', de: 'Vitamin C' },
+				why: {
+					en: 'Tendons and cartilage need it to make collagen.',
+					de: 'Sehnen und Knorpel brauchen es, um Kollagen zu bilden.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Vitamin C', de: 'Vitamin C' },
+				why: {
+					en: 'More vitamin C than an orange, for skin collagen.',
+					de: 'Mehr Vitamin C als eine Orange, für das Kollagen der Haut.'
+				}
+			}
 		}
 	},
 	{
-		name: 'Sunflower seeds',
-		vegan: true,
-		benefits: {
-			skin: { nutrient: 'Vitamin E', why: 'A handful covers most of a day’s vitamin E.' }
-		}
-	},
-	{
-		name: 'Tomatoes',
+		name: { en: 'Sunflower seeds', de: 'Sonnenblumenkerne' },
 		vegan: true,
 		benefits: {
 			skin: {
-				nutrient: 'Lycopene',
-				why: 'Cooked with oil, it offers mild protection from sun damage.'
+				nutrient: { en: 'Vitamin E', de: 'Vitamin E' },
+				why: {
+					en: 'A handful covers most of a day’s vitamin E.',
+					de: 'Eine Handvoll deckt den Großteil des Tagesbedarfs an Vitamin E.'
+				}
 			}
 		}
 	},
 	{
-		name: 'Green tea',
+		name: { en: 'Tomatoes', de: 'Tomaten' },
 		vegan: true,
 		benefits: {
-			skin: { nutrient: 'EGCG', why: 'Polyphenols that protect skin from UV stress.' }
+			skin: {
+				nutrient: { en: 'Lycopene', de: 'Lycopin' },
+				why: {
+					en: 'Cooked with oil, it offers mild protection from sun damage.',
+					de: 'Mit Öl gekocht bietet es leichten Schutz vor Sonnenschäden.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Green tea', de: 'Grüner Tee' },
+		vegan: true,
+		benefits: {
+			skin: {
+				nutrient: { en: 'EGCG', de: 'EGCG' },
+				why: {
+					en: 'Polyphenols that protect skin from UV stress.',
+					de: 'Polyphenole, die die Haut vor UV-Stress schützen.'
+				}
+			}
 		}
 	}
 ];
