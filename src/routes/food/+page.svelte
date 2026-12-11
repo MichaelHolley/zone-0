@@ -5,6 +5,7 @@
 	import BrainIcon from 'phosphor-svelte/lib/BrainIcon';
 	import DropIcon from 'phosphor-svelte/lib/DropIcon';
 	import HeartbeatIcon from 'phosphor-svelte/lib/HeartbeatIcon';
+	import LeafIcon from 'phosphor-svelte/lib/LeafIcon';
 	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
 	import PepperIcon from 'phosphor-svelte/lib/PepperIcon';
 	import PlantIcon from 'phosphor-svelte/lib/PlantIcon';
@@ -115,6 +116,7 @@
 			options={diets}
 			bind:value={diet}
 			label={(option) => (option === 'all' ? t.all : t.veganOnly)}
+			icon={(option) => (option === 'vegan' ? LeafIcon : undefined)}
 			ariaLabel={t.diet}
 		/>
 		<PillToggle
@@ -170,7 +172,13 @@
 								<h3 class="font-semibold">
 									{food.name[lang]}
 									{#if food.vegan && diet === 'all'}
-										<span class="ml-1 text-[13px] font-medium text-good">{t.vegan}</span>
+										<LeafIcon
+											size={16}
+											weight="fill"
+											class="ml-1 inline-block align-[-2px] text-good"
+										>
+											<title>{t.vegan}</title>
+										</LeafIcon>
 									{/if}
 								</h3>
 								<p class="shrink-0 text-sm text-ash">
@@ -201,7 +209,11 @@
 						<li class="flex flex-col rounded-2xl border border-line bg-white p-5">
 							<div class="flex items-baseline justify-between gap-3 text-[13px] font-semibold">
 								<p class="tracking-wide text-accent uppercase">{benefit.nutrient[lang]}</p>
-								{#if food.vegan && diet === 'all'}<p class="text-good">{t.vegan}</p>{/if}
+								{#if food.vegan && diet === 'all'}
+									<LeafIcon size={16} weight="fill" class="shrink-0 self-center text-good">
+										<title>{t.vegan}</title>
+									</LeafIcon>
+								{/if}
 							</div>
 							<h3 class="mt-1 text-lg font-semibold tracking-tight">{food.name[lang]}</h3>
 							<p class="mt-1.5 text-[15px] leading-snug text-ash">{benefit.why[lang]}</p>
