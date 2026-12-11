@@ -12,7 +12,8 @@
 	const links = [
 		{ href: resolve('/'), label: 'Pulse' },
 		{ href: trainingHref, label: 'Training' },
-		{ href: resolve('/body'), label: 'Body' }
+		{ href: resolve('/body'), label: 'Body' },
+		{ href: resolve('/food'), label: 'Food' }
 	] as const;
 
 	const sections = [
