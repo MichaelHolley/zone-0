@@ -6,6 +6,7 @@
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import PersonSimpleRunIcon from 'phosphor-svelte/lib/PersonSimpleRunIcon';
 	import { SPORT_COLOR } from '#lib/sport.js';
+	import { scrollToSection, trackSections } from '#lib/sections.js';
 
 	const trainingHref = resolve('/training');
 
@@ -23,60 +24,16 @@
 		{ id: 'running', label: 'Running', icon: PersonSimpleRunIcon, color: SPORT_COLOR.running }
 	];
 
+	const sectionIds = sections.map((section) => section.id);
+
 	let activeSection = $state('overall');
-
-	function scrollToSection(event: MouseEvent, id: string) {
-		const target = document.getElementById(id);
-		if (!target) return;
-		event.preventDefault();
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-		target.focus({ preventScroll: true });
-	}
-
-	function trackSections(list: HTMLElement) {
-		const header = list.closest('header')!;
-		let frame = 0;
-
-		function updateActive() {
-			frame = 0;
-			const threshold = header.getBoundingClientRect().bottom + 32;
-			let current = sections[0].id;
-
-			for (const section of sections) {
-				const target = document.getElementById(section.id);
-				if (target && target.getBoundingClientRect().top <= threshold) current = section.id;
-			}
-
-			if (
-				window.scrollY > 0 &&
-				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-			) {
-				current = sections[sections.length - 1].id;
-			}
-			activeSection = current;
-		}
-
-		function scheduleUpdate() {
-			if (!frame) frame = requestAnimationFrame(updateActive);
-		}
-
-		const observer = new ResizeObserver(scheduleUpdate);
-		observer.observe(document.documentElement);
-		window.addEventListener('scroll', scheduleUpdate, { passive: true });
-		window.addEventListener('resize', scheduleUpdate);
-		scheduleUpdate();
-
-		return () => {
-			observer.disconnect();
-			cancelAnimationFrame(frame);
-			window.removeEventListener('scroll', scheduleUpdate);
-			window.removeEventListener('resize', scheduleUpdate);
-		};
-	}
 </script>
 
-<header class="sticky top-0 z-10 border-b border-line bg-white">
+<header
+	{@attach page.url.pathname === trainingHref &&
+		trackSections(sectionIds, (id) => (activeSection = id))}
+	class="sticky top-0 z-10 border-b border-line bg-white"
+>
 	<nav
 		class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-3 px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:px-8"
 	>
@@ -121,7 +78,6 @@
 						>
 							<div class="min-w-0 overflow-hidden">
 								<ul
-									{@attach expanded && trackSections}
 									aria-label="Training sections"
 									class="flex items-center gap-0.5 p-0.5 sm:border-l sm:border-white/20 sm:pl-1.5"
 								>

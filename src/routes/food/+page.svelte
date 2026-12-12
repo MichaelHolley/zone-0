@@ -15,6 +15,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PillToggle from '#lib/components/PillToggle.svelte';
 	import { BENEFITS, FOODS, LANGS, type BenefitId, type Food, type Lang } from '#lib/food.js';
+	import { scrollToSection, trackSections } from '#lib/sections.js';
 
 	const icons = {
 		muscle: BarbellIcon,
@@ -95,6 +96,14 @@
 	);
 	const maxProtein = Math.max(...FOODS.map((food) => food.protein ?? 0));
 
+	const benefitIds = BENEFITS.map((benefit) => benefit.id);
+	let activeBenefit = $state<BenefitId>(benefitIds[0]);
+
+	function centerInStrip(link: HTMLElement) {
+		const strip = link.closest('ul')!;
+		strip.scrollTo({ left: link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2 });
+	}
+
 	function otherBenefits(food: Food, current: BenefitId) {
 		return (Object.keys(food.benefits) as BenefitId[]).filter((id) => id !== current);
 	}
@@ -110,45 +119,59 @@
 
 <PageHeader title={t.title} subtitle={t.description} />
 
-<div class="-mt-4 mb-14 space-y-4">
-	<div class="flex flex-wrap items-center justify-between gap-2">
-		<PillToggle
-			options={diets}
-			bind:value={diet}
-			label={(option) => (option === 'all' ? t.all : t.veganOnly)}
-			icon={(option) => (option === 'vegan' ? LeafIcon : undefined)}
-			ariaLabel={t.diet}
-		/>
-		<PillToggle
-			options={LANGS}
-			bind:value={() => lang, setLang}
-			label={(option) => option.toUpperCase()}
-			ariaLabel={t.language}
-		/>
-	</div>
-	<nav aria-label={t.benefits}>
-		<ul class="flex flex-wrap gap-2">
-			{#each groups as group (group.id)}
-				{@const Icon = icons[group.id]}
-				<li>
-					<a
-						href="#{group.id}"
-						class="flex items-center gap-2 rounded-full border border-line-strong py-1.5 pr-4 pl-3 text-sm font-medium transition-colors hover:border-ink active:scale-[0.97]"
-					>
-						<Icon size={16} weight="bold" class="text-accent" />
-						{group.title[lang]}
-						<span class="text-ash tabular-nums">{group.foods.length}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</nav>
+<div class="-mt-4 mb-4 flex flex-wrap items-center justify-between gap-2">
+	<PillToggle
+		options={diets}
+		bind:value={diet}
+		label={(option) => (option === 'all' ? t.all : t.veganOnly)}
+		icon={(option) => (option === 'vegan' ? LeafIcon : undefined)}
+		ariaLabel={t.diet}
+	/>
+	<PillToggle
+		options={LANGS}
+		bind:value={() => lang, setLang}
+		label={(option) => option.toUpperCase()}
+		ariaLabel={t.language}
+	/>
 </div>
+
+<nav
+	{@attach trackSections(benefitIds, (id) => (activeBenefit = id))}
+	aria-label={t.benefits}
+	class="sticky top-[81px] z-[5] -mx-4 mb-10 border-b border-line bg-white md:mx-0"
+>
+	<ul
+		class="relative flex [scrollbar-width:none] gap-6 overflow-x-auto px-4 motion-safe:scroll-smooth md:px-0 lg:justify-between lg:gap-4"
+	>
+		{#each BENEFITS as benefit (benefit.id)}
+			{@const current = activeBenefit === benefit.id}
+			<li class="shrink-0">
+				<a
+					{@attach current && centerInStrip}
+					href="#{benefit.id}"
+					onclick={(event) => scrollToSection(event, benefit.id)}
+					aria-current={current ? 'location' : undefined}
+					class={[
+						'block border-b-2 py-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:-outline-offset-2',
+						current ? 'border-accent text-ink' : 'border-transparent text-ash hover:text-ink'
+					]}
+				>
+					{benefit.title[lang]}
+				</a>
+			</li>
+		{/each}
+	</ul>
+</nav>
 
 <div class="space-y-16">
 	{#each groups as group (group.id)}
 		{@const Icon = icons[group.id]}
-		<section id={group.id} aria-labelledby="{group.id}-title" class="scroll-mt-28">
+		<section
+			id={group.id}
+			aria-labelledby="{group.id}-title"
+			tabindex="-1"
+			class="scroll-mt-38 outline-none"
+		>
 			<header class="mb-5 flex items-start gap-3">
 				<span
 					class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent"
@@ -226,6 +249,7 @@
 										<li>
 											<a
 												href="#{id}"
+												onclick={(event) => scrollToSection(event, id)}
 												class="block rounded-full bg-mist px-2.5 py-1 text-ash transition-colors hover:bg-ink hover:text-white"
 											>
 												{titles[id]}
