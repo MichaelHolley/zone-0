@@ -42,6 +42,9 @@
 			veganOnly: 'Vegan only',
 			benefits: 'Benefits',
 			vegan: 'Vegan',
+			plant: 'Plant-based',
+			meat: 'Meat and fish',
+			dairy: 'Dairy and eggs',
 			alsoGoodFor: 'Also good for',
 			disclaimer:
 				'General nutrition information, not medical advice. Protein values are typical for the food as eaten and vary by brand.'
@@ -56,6 +59,9 @@
 			veganOnly: 'Nur vegan',
 			benefits: 'Wirkungen',
 			vegan: 'Vegan',
+			plant: 'Pflanzlich',
+			meat: 'Fleisch und Fisch',
+			dairy: 'Milchprodukte und Eier',
 			alsoGoodFor: 'Auch gut für',
 			disclaimer:
 				'Allgemeine Ernährungsinformationen, keine medizinische Beratung. Proteinwerte sind typisch für das verzehrfertige Lebensmittel und variieren je nach Marke.'
@@ -93,8 +99,18 @@
 		}))
 	);
 
-	const proteinFoods = $derived(
-		foods.filter((food) => food.protein !== undefined).sort((a, b) => b.protein! - a.protein!)
+	const proteinGroups = $derived(
+		(['plant', 'meat', 'dairy'] as const)
+			.map((id) => ({
+				id,
+				foods: foods
+					.filter(
+						(food) =>
+							food.protein !== undefined && (id === 'plant' ? food.vegan : food.animalSource === id)
+					)
+					.sort((a, b) => b.protein! - a.protein!)
+			}))
+			.filter((group) => group.foods.length)
 	);
 	const maxProtein = Math.max(...FOODS.map((food) => food.protein ?? 0));
 
@@ -189,43 +205,41 @@
 			</header>
 
 			{#if group.id === 'muscle'}
-				<ol class="gap-x-10 rounded-2xl border border-line bg-white px-5 py-2 md:columns-2">
-					{#each proteinFoods as food (food.name.en)}
-						{@const benefit = food.benefits.muscle!}
-						<li class="break-inside-avoid py-3">
-							<div class="flex items-baseline justify-between gap-4">
-								<h3 class="font-semibold">
-									{food.name[lang]}
-									{#if food.vegan && diet === 'all'}
-										<LeafIcon
-											size={16}
-											weight="fill"
-											class="ml-1 inline-block align-[-2px] text-good"
-										>
-											<title>{t.vegan}</title>
-										</LeafIcon>
-									{/if}
-								</h3>
-								<p class="shrink-0 text-sm text-ash">
-									<span class="text-base font-semibold text-ink tabular-nums">
-										{food.protein} g
-									</span>
-									/ 100 g
-								</p>
-							</div>
-							<div class="mt-2 h-1.5 overflow-hidden rounded-full bg-mist">
-								<div
-									class="h-full rounded-full bg-accent"
-									style:width="{(food.protein! / maxProtein) * 100}%"
-								></div>
-							</div>
-							<p class="mt-2 text-sm text-ash">
-								<span class="font-medium text-ink">{benefit.nutrient[lang]}.</span>
-								{benefit.why[lang]}
-							</p>
-						</li>
+				<div class="space-y-8">
+					{#each proteinGroups as source (source.id)}
+						<div>
+							<h3 class="mb-3 text-sm font-semibold tracking-wide text-accent uppercase">
+								{t[source.id]}
+							</h3>
+							<ol class="gap-x-10 rounded-2xl border border-line bg-white px-5 py-2 md:columns-2">
+								{#each source.foods as food (food.name.en)}
+									{@const benefit = food.benefits.muscle!}
+									<li class="break-inside-avoid py-3">
+										<div class="flex items-baseline justify-between gap-4">
+											<h4 class="font-semibold">{food.name[lang]}</h4>
+											<p class="shrink-0 text-sm text-ash">
+												<span class="text-base font-semibold text-ink tabular-nums">
+													{food.protein} g
+												</span>
+												/ 100 g
+											</p>
+										</div>
+										<div class="mt-2 h-1.5 overflow-hidden rounded-full bg-mist">
+											<div
+												class="h-full rounded-full bg-accent"
+												style:width="{(food.protein! / maxProtein) * 100}%"
+											></div>
+										</div>
+										<p class="mt-2 text-sm text-ash">
+											<span class="font-medium text-ink">{benefit.nutrient[lang]}.</span>
+											{benefit.why[lang]}
+										</p>
+									</li>
+								{/each}
+							</ol>
+						</div>
 					{/each}
-				</ol>
+				</div>
 			{:else}
 				<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{#each group.foods as food (food.name.en)}

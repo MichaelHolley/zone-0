@@ -19,6 +19,8 @@ export type Benefit = { id: BenefitId; title: Text; lead: Text };
 export type Food = {
 	name: Text;
 	vegan: boolean;
+	/** Only set for non-vegan foods ranked by protein; eggs count as dairy */
+	animalSource?: 'meat' | 'dairy';
 	/** Grams of protein per 100 g, as eaten */
 	protein?: number;
 	benefits: Partial<Record<BenefitId, { nutrient: Text; why: Text }>>;
@@ -125,6 +127,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Chicken breast', de: 'Hähnchenbrust' },
 		vegan: false,
+		animalSource: 'meat',
 		protein: 31,
 		benefits: {
 			muscle: {
@@ -160,6 +163,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Lean beef', de: 'Mageres Rindfleisch' },
 		vegan: false,
+		animalSource: 'meat',
 		protein: 26,
 		benefits: {
 			muscle: {
@@ -167,6 +171,21 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'Also brings iron, zinc and vitamin B12.',
 					de: 'Liefert dazu Eisen, Zink und Vitamin B12.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Pork tenderloin', de: 'Schweinefilet' },
+		vegan: false,
+		animalSource: 'meat',
+		protein: 26,
+		benefits: {
+			muscle: {
+				nutrient: { en: 'Lean protein, thiamine', de: 'Mageres Protein, Thiamin' },
+				why: {
+					en: 'The leanest cut of pork, rich in vitamin B1 for energy metabolism.',
+					de: 'Das magerste Stück vom Schwein, reich an Vitamin B1 für den Energiestoffwechsel.'
 				}
 			}
 		}
@@ -188,6 +207,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Canned tuna', de: 'Thunfisch aus der Dose' },
 		vegan: false,
+		animalSource: 'meat',
 		protein: 25,
 		benefits: {
 			muscle: {
@@ -202,6 +222,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Salmon', de: 'Lachs' },
 		vegan: false,
+		animalSource: 'meat',
 		protein: 22,
 		benefits: {
 			muscle: {
@@ -293,6 +314,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Eggs', de: 'Eier' },
 		vegan: false,
+		animalSource: 'dairy',
 		protein: 13,
 		benefits: {
 			muscle: {
@@ -314,6 +336,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Low-fat quark', de: 'Magerquark' },
 		vegan: false,
+		animalSource: 'dairy',
 		protein: 12,
 		benefits: {
 			muscle: {
@@ -328,6 +351,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Skyr', de: 'Skyr' },
 		vegan: false,
+		animalSource: 'dairy',
 		protein: 11,
 		benefits: {
 			muscle: {
@@ -349,6 +373,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Cottage cheese', de: 'Hüttenkäse' },
 		vegan: false,
+		animalSource: 'dairy',
 		protein: 11,
 		benefits: {
 			muscle: {
@@ -356,6 +381,21 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'Slow release keeps amino acids flowing for hours.',
 					de: 'Gibt über Stunden gleichmäßig Aminosäuren ab.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Halloumi', de: 'Halloumi' },
+		vegan: false,
+		animalSource: 'dairy',
+		protein: 22,
+		benefits: {
+			muscle: {
+				nutrient: { en: 'Dairy protein, calcium', de: 'Milchprotein, Calcium' },
+				why: {
+					en: 'High-protein cheese that holds its shape on the grill. Salty, so enjoy in moderation.',
+					de: 'Proteinreicher Käse, der auf dem Grill seine Form behält. Salzig, daher in Maßen genießen.'
 				}
 			}
 		}
