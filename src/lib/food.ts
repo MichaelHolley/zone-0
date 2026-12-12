@@ -36,6 +36,22 @@ export const BENEFITS: Benefit[] = [
 		}
 	},
 	{
+		id: 'sides',
+		title: { en: 'Side dishes', de: 'Beilagen' },
+		lead: {
+			en: 'Fill half the plate with vegetables and a quarter with grains, potatoes or legumes.',
+			de: 'Fülle den halben Teller mit Gemüse und ein Viertel mit Getreide, Kartoffeln oder Hülsenfrüchten.'
+		}
+	},
+	{
+		id: 'spices',
+		title: { en: 'Spices', de: 'Gewürze' },
+		lead: {
+			en: 'A teaspoon adds concentrated plant compounds for almost no calories. Use them daily.',
+			de: 'Ein Teelöffel liefert konzentrierte Pflanzenstoffe für fast keine Kalorien. Nutze sie täglich.'
+		}
+	},
+	{
 		id: 'fuel',
 		title: { en: 'Endurance fuel', de: 'Ausdauer-Energie' },
 		lead: {
@@ -89,22 +105,6 @@ export const BENEFITS: Benefit[] = [
 		lead: {
 			en: 'Vitamin C, vitamin E, carotenoids and zinc protect and repair skin.',
 			de: 'Vitamin C, Vitamin E, Carotinoide und Zink schützen und reparieren die Haut.'
-		}
-	},
-	{
-		id: 'sides',
-		title: { en: 'Side dishes', de: 'Beilagen' },
-		lead: {
-			en: 'Fill half the plate with vegetables and a quarter with grains, potatoes or legumes.',
-			de: 'Fülle den halben Teller mit Gemüse und ein Viertel mit Getreide, Kartoffeln oder Hülsenfrüchten.'
-		}
-	},
-	{
-		id: 'spices',
-		title: { en: 'Spices', de: 'Gewürze' },
-		lead: {
-			en: 'A teaspoon adds concentrated plant compounds for almost no calories. Use them daily.',
-			de: 'Ein Teelöffel liefert konzentrierte Pflanzenstoffe für fast keine Kalorien. Nutze sie täglich.'
 		}
 	}
 ];
