@@ -200,20 +200,6 @@ export const FOODS: Food[] = [
 		}
 	},
 	{
-		name: { en: 'Peanut butter', de: 'Erdnussbutter' },
-		vegan: true,
-		protein: 22,
-		benefits: {
-			muscle: {
-				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
-				why: {
-					en: 'Protein and calories for hard training weeks.',
-					de: 'Protein und Kalorien für harte Trainingswochen.'
-				}
-			}
-		}
-	},
-	{
 		name: { en: 'Salmon', de: 'Lachs' },
 		vegan: false,
 		protein: 22,
@@ -986,6 +972,39 @@ export const FOODS: Food[] = [
 		}
 	},
 	{
+		name: { en: 'Almonds', de: 'Mandeln' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Unsaturated fats, fibre', de: 'Ungesättigte Fette, Ballaststoffe' },
+				why: {
+					en: 'A daily handful modestly lowers LDL cholesterol.',
+					de: 'Eine Handvoll am Tag senkt das LDL-Cholesterin leicht.'
+				}
+			},
+			skin: {
+				nutrient: { en: 'Vitamin E', de: 'Vitamin E' },
+				why: {
+					en: 'A handful covers about half a day’s vitamin E.',
+					de: 'Eine Handvoll deckt etwa den halben Tagesbedarf an Vitamin E.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Peanut butter', de: 'Erdnussbutter' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Unsaturated fats', de: 'Ungesättigte Fette' },
+				why: {
+					en: 'Mostly unsaturated fat; pick one without added palm oil or sugar.',
+					de: 'Überwiegend ungesättigte Fette; am besten ohne Palmöl und Zuckerzusatz.'
+				}
+			}
+		}
+	},
+	{
 		name: { en: 'Ground flaxseed', de: 'Geschroteter Leinsamen' },
 		vegan: true,
 		benefits: {
@@ -1060,6 +1079,19 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'At 70% cocoa or more, flavanols help vessels relax.',
 					de: 'Ab 70 % Kakao helfen Flavanole den Gefäßen, sich zu entspannen.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Green tea', de: 'Grüner Tee' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Catechins', de: 'Catechine' },
+				why: {
+					en: 'Regular cups modestly lower LDL cholesterol and blood pressure.',
+					de: 'Regelmäßig getrunken senkt er LDL-Cholesterin und Blutdruck leicht.'
 				}
 			}
 		}
@@ -1229,26 +1261,6 @@ export const FOODS: Food[] = [
 		}
 	},
 	{
-		name: { en: 'Almonds', de: 'Mandeln' },
-		vegan: true,
-		benefits: {
-			bones: {
-				nutrient: { en: 'Calcium, magnesium', de: 'Calcium, Magnesium' },
-				why: {
-					en: 'Magnesium is part of the bone mineral itself.',
-					de: 'Magnesium ist Teil der Knochensubstanz selbst.'
-				}
-			},
-			skin: {
-				nutrient: { en: 'Vitamin E', de: 'Vitamin E' },
-				why: {
-					en: 'A handful covers about half a day’s vitamin E.',
-					de: 'Eine Handvoll deckt etwa den halben Tagesbedarf an Vitamin E.'
-				}
-			}
-		}
-	},
-	{
 		name: { en: 'Red bell peppers', de: 'Rote Paprika' },
 		vegan: true,
 		benefits: {
@@ -1290,19 +1302,6 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'Cooked with oil, it offers mild protection from sun damage.',
 					de: 'Mit Öl gekocht bietet es leichten Schutz vor Sonnenschäden.'
-				}
-			}
-		}
-	},
-	{
-		name: { en: 'Green tea', de: 'Grüner Tee' },
-		vegan: true,
-		benefits: {
-			skin: {
-				nutrient: { en: 'EGCG', de: 'EGCG' },
-				why: {
-					en: 'Polyphenols that protect skin from UV stress.',
-					de: 'Polyphenole, die die Haut vor UV-Stress schützen.'
 				}
 			}
 		}
