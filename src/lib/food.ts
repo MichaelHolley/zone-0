@@ -3,7 +3,16 @@ export type Lang = (typeof LANGS)[number];
 export type Text = Record<Lang, string>;
 
 export type BenefitId =
-	'muscle' | 'fuel' | 'recovery' | 'heart' | 'gut' | 'brain' | 'bones' | 'skin' | 'spices';
+	| 'muscle'
+	| 'fuel'
+	| 'recovery'
+	| 'heart'
+	| 'gut'
+	| 'brain'
+	| 'bones'
+	| 'skin'
+	| 'sides'
+	| 'spices';
 
 export type Benefit = { id: BenefitId; title: Text; lead: Text };
 
@@ -78,6 +87,14 @@ export const BENEFITS: Benefit[] = [
 		lead: {
 			en: 'Vitamin C, vitamin E, carotenoids and zinc protect and repair skin.',
 			de: 'Vitamin C, Vitamin E, Carotinoide und Zink schützen und reparieren die Haut.'
+		}
+	},
+	{
+		id: 'sides',
+		title: { en: 'Side dishes', de: 'Beilagen' },
+		lead: {
+			en: 'Fill half the plate with vegetables and a quarter with grains, potatoes or legumes.',
+			de: 'Fülle den halben Teller mit Gemüse und ein Viertel mit Getreide, Kartoffeln oder Hülsenfrüchten.'
 		}
 	},
 	{
@@ -396,6 +413,13 @@ export const FOODS: Food[] = [
 					en: 'Resistant starch feeds gut bacteria.',
 					de: 'Resistente Stärke ernährt die Darmbakterien.'
 				}
+			},
+			sides: {
+				nutrient: { en: 'Protein, fibre', de: 'Protein, Ballaststoffe' },
+				why: {
+					en: 'Plant protein and fibre keep you full and blood sugar steady.',
+					de: 'Pflanzenprotein und Ballaststoffe halten satt und den Blutzucker stabil.'
+				}
 			}
 		}
 	},
@@ -482,6 +506,84 @@ export const FOODS: Food[] = [
 		}
 	},
 	{
+		name: { en: 'Basmati rice', de: 'Basmatireis' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Slower carbs', de: 'Langsamere Kohlenhydrate' },
+				why: {
+					en: 'Raises blood sugar less than most white rice, for steadier energy.',
+					de: 'Erhöht den Blutzucker weniger als die meisten weißen Reissorten und liefert gleichmäßigere Energie.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Jasmine rice', de: 'Jasminreis' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Fast carbs', de: 'Schnelle Kohlenhydrate' },
+				why: {
+					en: 'Digests quickly, so it refills glycogen well after training.',
+					de: 'Schnell verdaulich, füllt die Glykogenspeicher nach dem Training gut auf.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Parboiled rice', de: 'Parboiled-Reis' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Carbs, B vitamins', de: 'Kohlenhydrate, B-Vitamine' },
+				why: {
+					en: 'Keeps more B vitamins than plain white rice and raises blood sugar less.',
+					de: 'Enthält mehr B-Vitamine als normaler weißer Reis und erhöht den Blutzucker weniger.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Brown rice', de: 'Naturreis' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Fibre, magnesium', de: 'Ballaststoffe, Magnesium' },
+				why: {
+					en: 'Keeps its bran and germ, so it has more fibre and magnesium than white rice.',
+					de: 'Behält Kleie und Keimling und hat so mehr Ballaststoffe und Magnesium als weißer Reis.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Black rice', de: 'Schwarzer Reis' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Anthocyanins, fibre', de: 'Anthocyane, Ballaststoffe' },
+				why: {
+					en: 'A wholegrain with the antioxidant pigments also found in blueberries.',
+					de: 'Ein Vollkornreis mit antioxidativen Farbstoffen, die auch in Heidelbeeren stecken.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Wild rice', de: 'Wildreis' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Protein, fibre', de: 'Protein, Ballaststoffe' },
+				why: {
+					en: 'More protein and fibre than white rice, for fewer calories.',
+					de: 'Mehr Protein und Ballaststoffe als weißer Reis, bei weniger Kalorien.'
+				}
+			}
+		}
+	},
+	{
 		name: { en: 'Quinoa', de: 'Quinoa' },
 		vegan: true,
 		benefits: {
@@ -490,6 +592,52 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'Fuel that also brings every essential amino acid.',
 					de: 'Energie, die auch alle essenziellen Aminosäuren mitbringt.'
+				}
+			},
+			sides: {
+				nutrient: { en: 'Complete protein', de: 'Vollständiges Protein' },
+				why: {
+					en: 'Has all essential amino acids, plus magnesium and iron.',
+					de: 'Enthält alle essenziellen Aminosäuren, dazu Magnesium und Eisen.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Couscous', de: 'Couscous' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Carbs', de: 'Kohlenhydrate' },
+				why: {
+					en: 'Light carbs with some protein; the wholegrain kind adds fibre.',
+					de: 'Leichte Kohlenhydrate mit etwas Protein; die Vollkornvariante liefert dazu Ballaststoffe.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Bulgur', de: 'Bulgur' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Carbs, fibre', de: 'Kohlenhydrate, Ballaststoffe' },
+				why: {
+					en: 'Wheat with several times the fibre of white rice, so it keeps you full longer.',
+					de: 'Weizen mit einem Vielfachen der Ballaststoffe von weißem Reis, hält dadurch länger satt.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Potatoes', de: 'Kartoffeln' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Carbs, potassium', de: 'Kohlenhydrate, Kalium' },
+				why: {
+					en: 'Very filling for their calories, with potassium and vitamin C.',
+					de: 'Machen mit wenig Kalorien sehr satt und liefern Kalium und Vitamin C.'
 				}
 			}
 		}
@@ -537,6 +685,13 @@ export const FOODS: Food[] = [
 					en: 'Turned into vitamin A, which renews skin cells.',
 					de: 'Wird zu Vitamin A, das die Hautzellen erneuert.'
 				}
+			},
+			sides: {
+				nutrient: { en: 'Beta-carotene, fibre', de: 'Beta-Carotin, Ballaststoffe' },
+				why: {
+					en: 'Beta-carotene becomes vitamin A, which supports eyes and immune system.',
+					de: 'Beta-Carotin wird zu Vitamin A, das Augen und Immunsystem unterstützt.'
+				}
 			}
 		}
 	},
@@ -556,6 +711,65 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'Widens blood vessels and lowers blood pressure.',
 					de: 'Weitet die Blutgefäße und senkt den Blutdruck.'
+				}
+			},
+			sides: {
+				nutrient: { en: 'Nitrate, folate', de: 'Nitrat, Folat' },
+				why: {
+					en: 'Nitrate lowers blood pressure, and folate supports blood formation.',
+					de: 'Nitrat senkt den Blutdruck, Folat unterstützt die Blutbildung.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Broccoli', de: 'Brokkoli' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Vitamin C, vitamin K', de: 'Vitamin C, Vitamin K' },
+				why: {
+					en: 'Supports the immune system and bones for very few calories.',
+					de: 'Unterstützt Immunsystem und Knochen bei sehr wenig Kalorien.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Cauliflower', de: 'Blumenkohl' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Vitamin C, fibre', de: 'Vitamin C, Ballaststoffe' },
+				why: {
+					en: 'Fills the plate for very few calories and supports the immune system.',
+					de: 'Füllt den Teller mit sehr wenig Kalorien und unterstützt das Immunsystem.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Green beans', de: 'Grüne Bohnen' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Fibre, vitamin K', de: 'Ballaststoffe, Vitamin K' },
+				why: {
+					en: 'Few calories, with fibre for digestion and vitamin K for bones.',
+					de: 'Wenig Kalorien, dazu Ballaststoffe für die Verdauung und Vitamin K für die Knochen.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Carrots', de: 'Karotten' },
+		vegan: true,
+		benefits: {
+			sides: {
+				nutrient: { en: 'Beta-carotene', de: 'Beta-Carotin' },
+				why: {
+					en: 'Beta-carotene becomes vitamin A, which supports eyes and skin.',
+					de: 'Beta-Carotin wird zu Vitamin A, das Augen und Haut unterstützt.'
 				}
 			}
 		}
@@ -951,6 +1165,13 @@ export const FOODS: Food[] = [
 				why: {
 					en: 'Vitamin K helps bind calcium into bone.',
 					de: 'Vitamin K hilft, Calcium in den Knochen einzubauen.'
+				}
+			},
+			sides: {
+				nutrient: { en: 'Vitamin K, folate', de: 'Vitamin K, Folat' },
+				why: {
+					en: 'Few calories, with vitamin K for bones and folate for cell renewal.',
+					de: 'Wenig Kalorien, dazu Vitamin K für die Knochen und Folat für die Zellerneuerung.'
 				}
 			}
 		}

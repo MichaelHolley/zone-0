@@ -2,6 +2,7 @@
 	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
 	import BarbellIcon from 'phosphor-svelte/lib/BarbellIcon';
 	import BoneIcon from 'phosphor-svelte/lib/BoneIcon';
+	import BowlFoodIcon from 'phosphor-svelte/lib/BowlFoodIcon';
 	import BrainIcon from 'phosphor-svelte/lib/BrainIcon';
 	import DropIcon from 'phosphor-svelte/lib/DropIcon';
 	import HeartbeatIcon from 'phosphor-svelte/lib/HeartbeatIcon';
@@ -26,6 +27,7 @@
 		brain: BrainIcon,
 		bones: BoneIcon,
 		skin: DropIcon,
+		sides: BowlFoodIcon,
 		spices: PepperIcon
 	} satisfies Record<BenefitId, unknown>;
 
