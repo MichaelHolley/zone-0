@@ -1074,6 +1074,33 @@ export const FOODS: Food[] = [
 					en: 'Plant omega-3 and soluble fibre in one spoon.',
 					de: 'Pflanzliches Omega-3 und lösliche Ballaststoffe in einem Löffel.'
 				}
+			},
+			gut: {
+				nutrient: { en: 'Fibre', de: 'Ballaststoffe' },
+				why: {
+					en: 'Fibre supports regular bowel movements. Soak in liquid before eating; do not swallow dry.',
+					de: 'Ballaststoffe unterstützen einen regelmäßigen Stuhlgang. Vor dem Essen in Flüssigkeit quellen lassen; nicht trocken schlucken.'
+				}
+			}
+		}
+	},
+	{
+		name: { en: 'Psyllium husks', de: 'Flohsamenschalen' },
+		vegan: true,
+		benefits: {
+			heart: {
+				nutrient: { en: 'Soluble fibre', de: 'Lösliche Ballaststoffe' },
+				why: {
+					en: 'Regular intake can help lower LDL cholesterol.',
+					de: 'Regelmäßig verzehrt können sie helfen, das LDL-Cholesterin zu senken.'
+				}
+			},
+			gut: {
+				nutrient: { en: 'Gel-forming fibre', de: 'Gelbildende Ballaststoffe' },
+				why: {
+					en: 'Binds water and supports regular bowel movements. Mix with plenty of water, follow the package directions and never swallow dry.',
+					de: 'Bindet Wasser und unterstützt einen regelmäßigen Stuhlgang. Mit reichlich Wasser mischen, die Packungshinweise beachten und nie trocken schlucken.'
+				}
 			}
 		}
 	},
