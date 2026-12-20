@@ -28,6 +28,15 @@ export function database(): DatabaseSync {
 			id INTEGER PRIMARY KEY CHECK (id = 1),
 			json TEXT NOT NULL
 		);
+		CREATE TABLE IF NOT EXISTS strength_workout_types (
+			id INTEGER PRIMARY KEY,
+			name TEXT NOT NULL,
+			nameKey TEXT NOT NULL UNIQUE
+		);
+		CREATE TABLE IF NOT EXISTS strength_session_types (
+			activityId INTEGER PRIMARY KEY,
+			workoutTypeId INTEGER NOT NULL
+		);
 	`);
 	return db;
 }

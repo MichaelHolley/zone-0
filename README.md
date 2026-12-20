@@ -1,9 +1,9 @@
 # zone-0
 
-A personal, read-only dashboard for your Garmin data. It pulls workouts, daily vitals and weight from the [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api/) and shows them in three pages, plus a public food guide:
+A personal dashboard for your Garmin data. It pulls workouts, daily vitals and weight from the [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api/) and shows them in three pages, plus a public food guide:
 
 - **Pulse**: resting heart rate, stress (daily average and max), body battery (with overnight recharge from the previous day's low to the morning peak), intensity minutes, calories and respiration, each with a 4-week trend, plus workouts from the past 7 days.
-- **Training**: the last 12 months of weekly volume per sport (running, cycling, strength, other), heart rate zones, training load, intensity minutes vs. goal, training effect, plus dedicated Strength, Cycling and Running sections with session and ride stats, running totals with treadmill breakdowns for count, distance and time, heart rate zone shares (Cycling, Running), average pace per run with its top pace (Running), charts and best efforts.
+- **Training**: reusable custom workout types for strength sessions (select an existing type or add your own; saved locally, never written to Garmin), the last 12 months of weekly volume per sport (running, cycling, strength, other), heart rate zones, training load, intensity minutes vs. goal, training effect, plus dedicated Strength, Cycling and Running sections with session and ride stats, running totals with treadmill breakdowns for count, distance and time, heart rate zone shares (Cycling, Running), average pace per run with its top pace (Running), charts and best efforts.
 - **Body**: weight over the last 12 months against your weight goal, with weekly averages of logged daily weights (green for decreases, red for increases, grey when unchanged; gaps for weeks without entries), and fitness age with a note explaining vigorous activity.
 - **Food** (public, no sign-in, for sharing): foods and ingredients grouped by benefit (muscle, endurance fuel, recovery, heart, gut, brain, bones and joints, skin), plus side dishes and spices, with protein per 100 g for the muscle group. The list lives in `src/lib/food.ts`.
 
