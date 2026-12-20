@@ -10,7 +10,7 @@
 	import { getStrength } from '#lib/remote/training.remote.js';
 	import { average, sum } from '#lib/stats.js';
 	import { sessionTrendChart } from './charts.js';
-	import WorkoutTypeSelect from './WorkoutTypeSelect.svelte';
+	import WorkoutTypePicker from './WorkoutTypePicker.svelte';
 
 	const columns = [
 		{ label: 'Date' },
@@ -93,7 +93,7 @@
 				<tr>
 					<RowHeader class="whitespace-nowrap">{formatLongDate(session.date)}</RowHeader>
 					<Cell>
-						<WorkoutTypeSelect
+						<WorkoutTypePicker
 							activityId={session.id}
 							date={session.date}
 							workoutTypeId={session.workoutTypeId}
