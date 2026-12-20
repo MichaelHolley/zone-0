@@ -10,9 +10,11 @@
 	import { getStrength } from '#lib/remote/training.remote.js';
 	import { average, sum } from '#lib/stats.js';
 	import { sessionTrendChart } from './charts.js';
+	import WorkoutTypePicker from './WorkoutTypePicker.svelte';
 
 	const columns = [
 		{ label: 'Date' },
+		{ label: 'Workout type' },
 		{ label: 'Duration', end: true },
 		{ label: 'Avg HR', end: true },
 		{ label: 'Max HR', end: true },
@@ -83,10 +85,21 @@
 	</div>
 
 	<div class="mt-3">
+		<p class="mb-3 text-sm text-ash">
+			Choose a workout type or add your own. Types are saved here, not sent to Garmin.
+		</p>
 		<Table caption="Recent sessions" {columns}>
-			{#each recent as session (session.date + session.duration)}
+			{#each recent as session (session.id)}
 				<tr>
 					<RowHeader class="whitespace-nowrap">{formatLongDate(session.date)}</RowHeader>
+					<Cell>
+						<WorkoutTypePicker
+							activityId={session.id}
+							date={session.date}
+							workoutTypeId={session.workoutTypeId}
+							workoutTypes={data.workoutTypes}
+						/>
+					</Cell>
 					<Cell numeric>{formatDuration(session.duration)}</Cell>
 					<Cell numeric>{orDash(session.heartRate, (hr) => `${formatNumber(hr)} bpm`)}</Cell>
 					<Cell numeric>{orDash(session.maxHeartRate, (hr) => `${formatNumber(hr)} bpm`)}</Cell>

@@ -1,4 +1,5 @@
-import { query } from '$app/server';
+import { command, query } from '$app/server';
+import { error } from '@sveltejs/kit';
 import { utcDate } from '#lib/format.js';
 import {
 	activityDate,
@@ -9,6 +10,11 @@ import {
 import { addDays, weekStart, weeksBetween, type IsoDate } from '#lib/server/garmin/dates.js';
 import { getToday } from '#lib/server/garmin/settings.js';
 import { getActivities, getDailySummaries } from '#lib/server/garmin/store.js';
+import {
+	getStrengthSessionTypes,
+	getStrengthWorkoutTypes,
+	saveStrengthWorkoutType
+} from '#lib/server/strength-workout-types.js';
 import { SPORTS } from '#lib/sport.js';
 import { average, sum } from '#lib/stats.js';
 
@@ -134,6 +140,7 @@ export const getStrength = query(async () => {
 	const { activities, weeks, weekOf } = await lastYear();
 	const sessions = activities.filter((a) => sportOf(a) === 'strength');
 	const byWeek = groupByWeek(sessions, weekOf);
+	const sessionTypes = getStrengthSessionTypes();
 
 	let activeWeeks = 0;
 	let longestStreak = 0;
@@ -150,8 +157,11 @@ export const getStrength = query(async () => {
 
 	return {
 		consistency: { activeWeeks, totalWeeks: weeks.length, longestStreak },
+		workoutTypes: getStrengthWorkoutTypes(),
 		sessions: sessions
 			.map((a) => ({
+				id: a.activityId!,
+				workoutTypeId: sessionTypes.get(a.activityId!) ?? null,
 				date: activityDate(a),
 				duration: a.duration ?? 0,
 				heartRate: a.averageHR ?? null,
@@ -163,6 +173,31 @@ export const getStrength = query(async () => {
 			.toSorted((a, b) => a.date.localeCompare(b.date))
 	};
 });
+
+export const setStrengthWorkoutType = command(
+	'unchecked',
+	async (input: { activityId: number; workoutType: number | string | null }) => {
+		if (!input || !Number.isSafeInteger(input.activityId) || input.activityId <= 0) {
+			error(400, 'Invalid activity ID');
+		}
+
+		let workoutType = input.workoutType;
+		if (typeof workoutType === 'string') {
+			workoutType = workoutType.normalize('NFKC').trim().replace(/\s+/g, ' ');
+			if (!workoutType || workoutType.length > 80) {
+				error(400, 'Enter a workout type between 1 and 80 characters');
+			}
+		} else if (
+			workoutType !== null &&
+			(typeof workoutType !== 'number' || !Number.isSafeInteger(workoutType) || workoutType <= 0)
+		) {
+			error(400, 'Invalid workout type');
+		}
+
+		saveStrengthWorkoutType(input.activityId, workoutType);
+		await getStrength().refresh();
+	}
+);
 
 export const getRunning = query(async () => {
 	const { activities } = await lastYear();
