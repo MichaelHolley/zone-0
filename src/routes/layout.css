@@ -9,10 +9,12 @@
 	--color-line-strong: #bcc7cd;
 	--color-mist: #e8edef;
 	--color-plate: #ffc61a;
-	--color-brass: #b58100;
+	--color-amber: #f7ae00;
 	--color-accent: var(--color-ink);
 	--color-bad: #b4231f;
 	--color-good: #0b7a45;
+	--color-bad-vivid: #f0281e;
+	--color-good-vivid: #00a651;
 	--radius-slab: 4px;
 }
 

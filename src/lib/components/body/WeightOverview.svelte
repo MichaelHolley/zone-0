@@ -74,9 +74,9 @@
 						y2: 'weight',
 						stroke: (point) =>
 							point.weight < point.previousWeight
-								? 'var(--color-good)'
+								? 'var(--color-good-vivid)'
 								: point.weight > point.previousWeight
-									? 'var(--color-bad)'
+									? 'var(--color-bad-vivid)'
 									: chartTheme.foreground,
 						strokeWidth: 3
 					})
@@ -175,10 +175,10 @@
 		<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ash">
 			<span>Weekly average:</span>
 			<span class="flex items-center gap-2">
-				<span class="w-5 border-t-[3px] border-good"></span> Decrease
+				<span class="w-5 border-t-[3px] border-good-vivid"></span> Decrease
 			</span>
 			<span class="flex items-center gap-2">
-				<span class="w-5 border-t-[3px] border-bad"></span> Increase
+				<span class="w-5 border-t-[3px] border-bad-vivid"></span> Increase
 			</span>
 			<span class="flex items-center gap-2">
 				<span class="w-5 border-t-[3px] border-ash"></span> Unchanged
