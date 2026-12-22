@@ -12,7 +12,7 @@
 
 <PageHeader title="Body" subtitle="Last 12 months" />
 
-<div class="space-y-14">
+<div class="space-y-20">
 	<Section skeletonHeight={480}>
 		<WeightOverview system={profile.measurementSystem} />
 	</Section>
@@ -23,7 +23,7 @@
 		skeletonHeight={280}
 	>
 		<FitnessAge />
-		<p class="mt-3 text-sm text-ash">
+		<p class="mt-4 max-w-prose text-sm text-ash">
 			Vigorous activity is exercise intense enough that you can only say a few words before pausing
 			for breath, such as running or fast cycling. Garmin estimates it from your heart rate.
 		</p>

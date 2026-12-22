@@ -27,15 +27,15 @@
 		description="Activities appear here once your watch syncs."
 	/>
 {:else}
-	<div class="rounded-2xl border border-line bg-white">
-		<p class="border-b border-line px-5 py-3.5 text-sm font-medium text-ash">
+	<div class="rounded-slab bg-white">
+		<p class="border-b-2 border-ink px-5 py-4 font-bold md:px-6">
 			{workouts.length}
 			{workouts.length === 1 ? 'workout' : 'workouts'}, {formatDuration(totalDuration)} total
 		</p>
 		<ul class="divide-y divide-line">
 			{#each workouts as workout (workout.id)}
 				<li
-					class="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-5 py-3.5 md:grid-cols-[auto_minmax(0,1fr)_5rem_5.5rem_4.5rem_9rem]"
+					class="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-5 py-4 md:grid-cols-[auto_minmax(0,1fr)_5rem_5.5rem_4.5rem_9rem] md:px-6"
 				>
 					<SportIcon sport={workout.sport} />
 					<div class="min-w-0">

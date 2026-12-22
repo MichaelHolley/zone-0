@@ -36,7 +36,7 @@
 	const enterTarget = $derived(key ? (exact ?? matches[0]) : undefined);
 
 	const option =
-		'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left -outline-offset-2 hover:bg-mist';
+		'flex w-full items-center justify-between gap-2 rounded-[2px] px-3 py-2 text-left -outline-offset-2 hover:bg-mist';
 
 	async function save(workoutType: number | string | null, label: string | null) {
 		popover.hidePopover();
@@ -88,7 +88,7 @@
 	class={[
 		'inline-flex max-w-56 items-center gap-1.5 rounded-full border px-3 py-1.5 font-medium whitespace-nowrap transition-colors hover:border-ink',
 		name ? 'border-line-strong' : 'border-dashed border-line-strong text-ash',
-		status === 'failed' && 'border-red-600'
+		status === 'failed' && 'border-bad'
 	]}
 >
 	{#if !name}
@@ -109,7 +109,7 @@
 
 <span role="status" class="sr-only">{status === 'saved' ? 'Workout type saved' : ''}</span>
 {#if status === 'failed'}
-	<p role="alert" class="mt-1 text-xs text-red-600">Not saved. Try again.</p>
+	<p role="alert" class="mt-1 text-xs text-bad">Not saved. Try again.</p>
 {/if}
 
 <div
@@ -124,7 +124,7 @@
 	ontoggle={(event) => {
 		if (event.newState === 'closed') search = '';
 	}}
-	class="picker m-auto w-64 rounded-xl border border-line bg-white p-1.5 text-ink shadow-lg"
+	class="picker m-auto w-64 rounded-slab border border-line-strong bg-white p-1.5 text-ink shadow-lg"
 >
 	<form onsubmit={submit}>
 		<!-- svelte-ignore a11y_autofocus (only takes effect when the popover opens) -->
@@ -137,7 +137,7 @@
 			enterkeyhint="done"
 			placeholder="Find or create a type"
 			aria-label="Find or create a workout type"
-			class="w-full rounded-lg border border-line-strong px-3 py-2 text-base"
+			class="w-full rounded-[2px] border border-line-strong px-3 py-2 text-base"
 		/>
 
 		<ul class="mt-1 max-h-56 overflow-y-auto">

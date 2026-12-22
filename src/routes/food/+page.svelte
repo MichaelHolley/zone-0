@@ -160,10 +160,12 @@
 	<meta property="og:type" content="website" />
 </svelte:head>
 
-<header class="-mt-4 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 md:mt-0 md:flex">
-	<h1 class="text-[2rem] leading-tight font-bold tracking-tight md:mr-auto">{t.title}</h1>
+<header
+	class="-mt-10 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-5 pt-4 pb-6 bleed-plate lg:flex lg:items-end lg:pt-12 lg:pb-0"
+>
+	<h1 class="title-standing text-[clamp(2.75rem,7vw,5.5rem)] lg:mr-auto">{t.title}</h1>
 
-	<ul aria-label={t.language} class="-mr-2 flex text-sm font-semibold md:order-last">
+	<ul aria-label={t.language} class="-mr-2 flex text-sm font-semibold lg:order-last lg:pb-4">
 		{#each LANGS as option (option)}
 			<li>
 				<a
@@ -174,7 +176,7 @@
 					aria-current={lang === option ? 'true' : undefined}
 					class={[
 						'flex h-11 items-center px-2 transition-colors',
-						lang === option ? 'text-ink underline underline-offset-4' : 'text-ash hover:text-ink'
+						lang === option ? 'text-ink underline underline-offset-4' : 'text-ink/70 hover:text-ink'
 					]}
 				>
 					{option.toUpperCase()}
@@ -183,7 +185,7 @@
 		{/each}
 	</ul>
 
-	<search class="col-span-2 flex gap-2">
+	<search class="col-span-2 flex gap-2 lg:pb-4">
 		<label class="relative min-w-0 grow md:w-72">
 			<span class="sr-only">{t.search}</span>
 			<MagnifyingGlassIcon
@@ -196,7 +198,7 @@
 				placeholder={t.search}
 				autocomplete="off"
 				enterkeyhint="search"
-				class="h-11 w-full rounded-full border border-line-strong bg-white pr-4 pl-11 text-base text-ellipsis placeholder:text-ash hover:border-ink"
+				class="h-11 w-full rounded-full border-2 border-ink bg-white pr-4 pl-11 text-base text-ellipsis placeholder:text-ash"
 			/>
 		</label>
 		<button
@@ -204,8 +206,8 @@
 			aria-pressed={vegan}
 			onclick={() => goto(href({ vegan: !vegan }), { replace: true, reset: false })}
 			class={[
-				'inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors active:scale-[0.97]',
-				vegan ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink'
+				'inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink px-4 text-sm font-semibold transition-colors active:scale-[0.97]',
+				vegan ? 'bg-ink text-white' : 'text-ink hover:bg-ink/10'
 			]}
 		>
 			<LeafIcon size={14} weight="fill" />
@@ -214,7 +216,7 @@
 	</search>
 </header>
 
-<div class="mt-4 lg:mt-10 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-14">
+<div class="mt-6 lg:mt-16 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-14">
 	<nav aria-label={t.views} class="lg:sticky lg:top-28 lg:self-start">
 		<div class="flex flex-wrap gap-2 lg:flex-col lg:gap-5">
 			{#each VIEW_GROUPS as group (group[0])}
@@ -226,10 +228,10 @@
 								href={viewHref(id)}
 								aria-current={current ? 'page' : undefined}
 								class={[
-									'flex h-10 items-center justify-between rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap transition-colors active:scale-[0.97] lg:border-transparent',
+									'flex h-10 items-center justify-between rounded-full border-2 px-3.5 text-sm font-semibold whitespace-nowrap transition-colors active:scale-[0.97] lg:border-transparent',
 									current
 										? 'border-ink bg-ink text-white'
-										: 'border-line-strong hover:border-ink lg:hover:border-transparent lg:hover:bg-mist'
+										: 'border-line-strong hover:border-ink lg:hover:border-transparent lg:hover:bg-ink/10'
 								]}
 							>
 								{viewLabel(id)}
@@ -258,13 +260,13 @@
 		</p>
 
 		{#if searching}
-			<h2 class="text-2xl leading-tight font-bold tracking-tight md:text-3xl">
+			<h2 class="text-[1.75rem] leading-tight font-cast md:text-4xl">
 				{results.length ? `“${query.trim()}”` : t.noResults}
 			</h2>
 			{#if results.length}
-				<ul class="mt-5">
+				<ul class="mt-5 rounded-slab bg-white px-5 md:px-6">
 					{#each results as food (food.name.en)}
-						<li class="border-t border-line py-3.5">
+						<li class="border-t border-line py-4 first:border-t-0">
 							<h3 class="mb-1.5 text-[17px] font-semibold tracking-tight">{food.name[lang]}</h3>
 							<FoodDetails {food} {lang} {viewHref} />
 						</li>
@@ -276,7 +278,7 @@
 		{:else if !benefit}
 			<AllRounders {foods} {lang} {viewHref} />
 		{:else}
-			<h2 class="text-2xl leading-tight font-bold tracking-tight md:text-3xl">
+			<h2 class="text-[1.75rem] leading-tight font-cast md:text-4xl">
 				{benefit.title[lang]}
 			</h2>
 			<p class="mt-1.5 max-w-2xl text-[15px] text-pretty text-ash">
@@ -285,12 +287,17 @@
 			</p>
 
 			{#each lists as list (list.title)}
-				{#if list.title}<h3 class="mt-7 font-bold">{list.title}</h3>{/if}
-				<ul class={['gap-x-10 md:columns-2', list.title ? 'mt-2.5' : 'mt-5']}>
+				{#if list.title}<h3 class="mt-8 text-lg font-bold">{list.title}</h3>{/if}
+				<ul
+					class={[
+						'gap-x-10 overflow-hidden rounded-slab bg-white px-5 md:columns-2 md:px-6',
+						list.title ? 'mt-2.5' : 'mt-5'
+					]}
+				>
 					{#each list.foods as food (food.name.en)}
 						{@const { nutrient, why } = food.benefits[benefit.id]!}
 						{@const others = otherBenefits(food)}
-						<li class="break-inside-avoid border-t border-line py-3">
+						<li class="break-inside-avoid py-3.5 shadow-[0_-1px_var(--color-line)]">
 							<div class="flex items-baseline justify-between gap-3">
 								<svelte:element
 									this={list.title ? 'h4' : 'h3'}
@@ -338,7 +345,7 @@
 		{#if !searching}
 			<a
 				href={viewHref(nextView)}
-				class="mt-6 inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-sm font-semibold transition-colors hover:border-ink active:scale-[0.97]"
+				class="mt-6 inline-flex h-11 items-center rounded-full border-2 border-line-strong px-5 text-sm font-semibold transition-colors hover:border-ink active:scale-[0.97]"
 			>
 				{t.next}: {viewLabel(nextView)}
 			</a>

@@ -17,8 +17,8 @@
 <PageHeader title="Training" subtitle="Last 12 months" />
 <SyncNotice timeZone={profile.timeZone} />
 
-<div class="space-y-14">
-	<section id="overall" aria-label="Overall" tabindex="-1" class="scroll-mt-28 space-y-14">
+<div class="space-y-28">
+	<section id="overall" aria-label="Overall" tabindex="-1" class="scroll-mt-28 space-y-20">
 		<Section title="Weekly volume" skeletonHeight={320}>
 			<WeeklyVolume system={profile.measurementSystem} />
 		</Section>

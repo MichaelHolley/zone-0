@@ -6,7 +6,7 @@
 	import PulseIcon from 'phosphor-svelte/lib/PulseIcon';
 	import { SPORT_COLOR, SPORT_LABEL, type Sport } from '#lib/sport.js';
 
-	let { sport, size = 16 }: { sport: Sport; size?: number } = $props();
+	let { sport, large = false }: { sport: Sport; large?: boolean } = $props();
 
 	const icons = {
 		running: PersonSimpleRunIcon,
@@ -19,10 +19,12 @@
 </script>
 
 <span
-	class="inline-flex size-9 shrink-0 items-center justify-center rounded-full"
-	style:color={SPORT_COLOR[sport]}
-	style:background-color="{SPORT_COLOR[sport]}1a"
+	class={[
+		'inline-flex shrink-0 items-center justify-center rounded-full text-white',
+		large ? 'size-14' : 'size-9'
+	]}
+	style:background-color={SPORT_COLOR[sport]}
 	title={SPORT_LABEL[sport]}
 >
-	<Icon {size} weight="bold" />
+	<Icon size={large ? 30 : 18} weight="bold" />
 </span>

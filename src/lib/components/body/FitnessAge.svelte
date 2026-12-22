@@ -23,7 +23,7 @@
 		description="Garmin needs your age and some recent activity to estimate it."
 	/>
 {:else}
-	<div class="grid gap-3 sm:grid-cols-2">
+	<div class="grid gap-1 sm:grid-cols-2">
 		<Tile label="Fitness age" value={formatNumber(fitnessAge.fitnessAge, 1)} unit="years">
 			{#snippet detail()}
 				{#if fitnessAge.chronologicalAge != null}
@@ -48,7 +48,7 @@
 	</div>
 
 	{#if fitnessAge.components.length > 0}
-		<div class="mt-3">
+		<div class="mt-1">
 			<Table {columns}>
 				{#each fitnessAge.components as component (component.label)}
 					<tr>

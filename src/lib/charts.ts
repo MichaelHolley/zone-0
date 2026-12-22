@@ -7,7 +7,7 @@ export const ACCENT = 'var(--color-accent)';
 
 export const chartTheme = {
 	foreground: 'var(--color-ash)',
-	muted: '#929292',
+	muted: '#87949c',
 	grid: 'var(--color-line)',
 	background: 'transparent'
 };

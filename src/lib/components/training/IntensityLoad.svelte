@@ -10,7 +10,7 @@
 	const HEIGHT = 180;
 </script>
 
-<div class="grid gap-3 md:grid-cols-2">
+<div class="grid gap-1 md:grid-cols-2">
 	<Panel title="Heart rate time in zone">
 		{#snippet aside()}<Legend items={ZONES} />{/snippet}
 		<Chart

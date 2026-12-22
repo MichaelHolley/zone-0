@@ -18,7 +18,7 @@
 
 {#if status.error && status.syncedAt}
 	<p
-		class="mb-10 flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50/60 px-5 py-3 text-sm text-amber-900"
+		class="mb-10 flex items-center gap-2 rounded-slab border-l-4 border-plate bg-white px-5 py-3 text-sm"
 	>
 		<WarningCircleIcon size={18} class="shrink-0" />
 		{status.error === 'keyRejected'

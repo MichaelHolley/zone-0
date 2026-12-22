@@ -5,6 +5,7 @@
 	import BicycleIcon from 'phosphor-svelte/lib/BicycleIcon';
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import PersonSimpleRunIcon from 'phosphor-svelte/lib/PersonSimpleRunIcon';
+	import Logo from '#lib/components/Logo.svelte';
 	import { SPORT_COLOR } from '#lib/sport.js';
 	import { scrollToSection, trackSections } from '#lib/sections.js';
 
@@ -32,15 +33,11 @@
 <header
 	{@attach page.url.pathname === trainingHref &&
 		trackSections(sectionIds, (id) => (activeSection = id))}
-	class="sticky top-0 z-10 border-b border-line bg-white"
+	class="sticky top-0 z-10 border-b border-plate bg-plate"
 >
-	<nav
-		class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-3 px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:px-8"
-	>
-		<a href={resolve('/')} class="text-xl font-bold tracking-tight text-accent">zone-0</a>
-		<ul
-			class="flex items-center rounded-full border border-line-strong bg-white p-1 text-sm shadow-[0_1px_2px_rgb(0_0_0/0.08),0_4px_12px_rgb(0_0_0/0.05)]"
-		>
+	<nav class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-2 px-4 md:px-8">
+		<a href={resolve('/')} class="text-base sm:text-2xl"><Logo /></a>
+		<ul class="flex items-center text-sm sm:text-[15px]">
 			{#each links as link (link.href)}
 				{@const active = page.url.pathname === link.href}
 				{@const training = link.href === trainingHref}
@@ -62,10 +59,10 @@
 							aria-current={active ? 'page' : undefined}
 							class={[
 								'min-w-0 overflow-hidden rounded-full font-semibold whitespace-nowrap transition-colors',
-								active ? 'text-white' : 'text-ash hover:bg-mist hover:text-ink'
+								active ? 'text-white' : 'text-ink hover:bg-ink/10'
 							]}
 						>
-							<span class="block px-3 py-2 sm:px-4">{link.label}</span>
+							<span class="block px-1.5 py-2 min-[380px]:px-2 sm:px-4">{link.label}</span>
 						</a>
 					</div>
 					{#if training}
@@ -92,7 +89,7 @@
 												aria-current={current ? 'location' : undefined}
 												style:color={current ? section.color : undefined}
 												class={[
-													'flex size-8 items-center justify-center rounded-full transition-colors',
+													'flex size-7 items-center justify-center rounded-full transition-colors sm:size-8',
 													current ? 'bg-white' : 'text-white/60 hover:bg-white/10 hover:text-white'
 												]}
 											>

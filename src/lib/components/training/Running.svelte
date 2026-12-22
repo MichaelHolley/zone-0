@@ -52,7 +52,7 @@
 		description="Running activities from the last 12 months appear here."
 	/>
 {:else}
-	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+	<div class="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
 		<Tile label="Runs" value={formatNumber(runs.length)}>
 			{#snippet detail()}{treadmillRuns.length} on a treadmill{/snippet}
 		</Tile>
@@ -74,7 +74,7 @@
 		</Tile>
 	</div>
 
-	<div class="mt-3 grid gap-3 md:grid-cols-2">
+	<div class="mt-1 grid gap-1 md:grid-cols-2">
 		<Panel title="Average pace per run (min/{distanceUnit(system)})">
 			{#snippet aside()}<Legend items={RUN_SYMBOLS} />{/snippet}
 			<Chart
@@ -93,7 +93,7 @@
 		</Panel>
 	</div>
 
-	<div class="mt-3">
+	<div class="mt-1">
 		<Table caption="Recent runs" {columns}>
 			{#each recent as run (run.date + run.distance)}
 				<tr>
@@ -111,7 +111,7 @@
 		</Table>
 	</div>
 
-	<div class="mt-3">
+	<div class="mt-1">
 		<RunningBests {system} />
 	</div>
 {/if}
