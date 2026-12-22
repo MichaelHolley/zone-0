@@ -6,13 +6,12 @@
 
 	let { children } = $props();
 
-	const THEMES: Record<string, string> = { '/food': 'food-theme', '/login': 'login-theme' };
-	const theme = $derived(THEMES[page.route.id ?? '']);
+	const onLogin = $derived(page.route.id === '/login');
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-{#if page.route.id !== '/login'}<Nav />{/if}
-<main class={['mx-auto max-w-6xl px-4 pt-10 pb-20 md:px-8', theme]}>
+{#if !onLogin}<Nav />{/if}
+<main class={['mx-auto max-w-6xl px-4 pt-10 pb-20 md:px-8', onLogin && 'login-theme']}>
 	{@render children()}
 </main>
