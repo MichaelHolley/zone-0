@@ -23,9 +23,7 @@
 <article class={['flex flex-col rounded-slab bg-white p-5 md:p-6', className]}>
 	<h3 class="text-[15px] font-semibold">{label}</h3>
 	<p class="mt-3 flex flex-wrap items-baseline gap-x-1.5">
-		<span
-			class={['text-[2.125rem] leading-none font-cast tabular-nums', positive && 'text-good-vivid']}
-		>
+		<span class={['text-[2.125rem] leading-none font-cast tabular-nums', positive && 'text-good']}>
 			{value}
 		</span>
 		{#if unit}<span class="text-sm font-medium text-ash">{unit}</span>{/if}

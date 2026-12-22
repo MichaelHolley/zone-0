@@ -11,10 +11,8 @@
 	--color-plate: #ffc61a;
 	--color-amber: #f7ae00;
 	--color-accent: var(--color-ink);
-	--color-bad: #b4231f;
-	--color-good: #0b7a45;
-	--color-bad-vivid: #f0281e;
-	--color-good-vivid: #00a651;
+	--color-bad: #f0281e;
+	--color-good: #00a651;
 	--radius-slab: 4px;
 }
 
