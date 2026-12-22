@@ -30,6 +30,21 @@ There is no stable URL for the OpenAPI JSON. The Swagger page embeds the spec (O
 
 The spec lives at `src/lib/server/garmin/openapi.json`. After updating it, regenerate `schema.d.ts` with `pnpm run garmin:types`.
 
+## Previewing with Fake Data
+
+To view the signed-in pages without the real `GARMIN_API_KEY` or `.env`, stub Garmin at the network level and leave the app code as it is:
+
+1. Outside the repo, write a `mock.mjs` that replaces `globalThis.fetch`. Pass other hosts through to the real `fetch`. For `*.garmin.com`, return synthetic JSON for each endpoint the app calls (find them with `grep -rn "garmin.GET\|garmin$" -A1 src/lib`; shapes are in `schema.d.ts`), any non-empty text for the token request, and 404 for the rest, so nothing reaches Garmin.
+2. Generate 365 days up to today from a seeded random generator, so before/after screenshots are comparable. Filter activities and daily summaries by `startDate`/`endDate`, and page activities by `start`/`limit`. Vary speed and pace per activity, or those charts collapse into a flat line.
+3. Start the app with a throwaway `DATA_DIR`, so fake activities stay out of the real store in `data/`:
+
+```sh
+NODE_OPTIONS="--import /tmp/zone0-preview/mock.mjs" GARMIN_API_KEY=fake AUTH_PASSWORD=preview \
+  DATA_DIR=/tmp/zone0-preview/data pnpm run dev --port 5288
+```
+
+Sign in with `preview`. After changing the mock, empty that `DATA_DIR` and restart, because synced data is stored there.
+
 ## Deployment
 
 The app protects every page with a single shared password (`AUTH_PASSWORD`, no usernames). `src/hooks.server.ts` checks a 30-day signed token (cookie or `Authorization: Bearer`) and redirects to `/login` otherwise. Keep it that simple: no accounts, refresh tokens or sessions store.
