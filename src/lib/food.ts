@@ -14,13 +14,15 @@ export type BenefitId =
 	| 'sides'
 	| 'spices';
 
-export type Benefit = { id: BenefitId; title: Text; lead: Text };
+export type Benefit = { id: BenefitId; title: Text; short: Text; lead: Text };
 
 export type Food = {
 	name: Text;
 	vegan: boolean;
 	/** Only set for non-vegan foods ranked by protein; eggs count as dairy */
 	animalSource?: 'meat' | 'dairy';
+	/** Only set for side dishes */
+	plate?: 'vegetables' | 'starches';
 	/** Grams of protein per 100 g, as eaten */
 	protein?: number;
 	benefits: Partial<Record<BenefitId, { nutrient: Text; why: Text }>>;
@@ -30,30 +32,16 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'muscle',
 		title: { en: 'Muscle', de: 'Muskeln' },
+		short: { en: 'Muscle', de: 'Muskeln' },
 		lead: {
 			en: 'Protein builds back what training breaks down. Spread 1.6 g per kg of body weight across the day.',
 			de: 'Protein baut wieder auf, was das Training abbaut. Verteile 1,6 g pro kg Körpergewicht über den Tag.'
 		}
 	},
 	{
-		id: 'sides',
-		title: { en: 'Side dishes', de: 'Beilagen' },
-		lead: {
-			en: 'Fill half the plate with vegetables and a quarter with grains, potatoes or legumes.',
-			de: 'Fülle den halben Teller mit Gemüse und ein Viertel mit Getreide, Kartoffeln oder Hülsenfrüchten.'
-		}
-	},
-	{
-		id: 'spices',
-		title: { en: 'Spices', de: 'Gewürze' },
-		lead: {
-			en: 'A teaspoon adds concentrated plant compounds for almost no calories. Use them daily.',
-			de: 'Ein Teelöffel liefert konzentrierte Pflanzenstoffe für fast keine Kalorien. Nutze sie täglich.'
-		}
-	},
-	{
 		id: 'fuel',
 		title: { en: 'Endurance fuel', de: 'Ausdauer-Energie' },
+		short: { en: 'Fuel', de: 'Energie' },
 		lead: {
 			en: 'Carbohydrates fill the glycogen that long rides and runs burn through.',
 			de: 'Kohlenhydrate füllen die Glykogenspeicher, die lange Ausfahrten und Läufe leeren.'
@@ -62,6 +50,7 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'recovery',
 		title: { en: 'Recovery', de: 'Regeneration' },
+		short: { en: 'Recovery', de: 'Erholung' },
 		lead: {
 			en: 'Omega-3 fats and plant polyphenols calm inflammation and soreness between sessions.',
 			de: 'Omega-3-Fette und pflanzliche Polyphenole dämpfen Entzündungen und Muskelkater zwischen den Einheiten.'
@@ -70,6 +59,7 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'heart',
 		title: { en: 'Heart and vessels', de: 'Herz und Gefäße' },
+		short: { en: 'Heart', de: 'Herz' },
 		lead: {
 			en: 'Fibre, unsaturated fats and nitrate keep cholesterol and blood pressure in check.',
 			de: 'Ballaststoffe, ungesättigte Fette und Nitrat halten Cholesterin und Blutdruck im Rahmen.'
@@ -78,6 +68,7 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'gut',
 		title: { en: 'Gut', de: 'Darm' },
+		short: { en: 'Gut', de: 'Darm' },
 		lead: {
 			en: 'Live cultures add good bacteria; fibre is what keeps them fed.',
 			de: 'Lebende Kulturen bringen gute Bakterien mit; Ballaststoffe halten sie satt.'
@@ -86,6 +77,7 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'brain',
 		title: { en: 'Brain and mood', de: 'Gehirn und Stimmung' },
+		short: { en: 'Brain', de: 'Gehirn' },
 		lead: {
 			en: 'The brain runs on fats, choline, vitamin B12 and the flavonoids in deeply coloured plants.',
 			de: 'Das Gehirn braucht Fette, Cholin, Vitamin B12 und die Flavonoide aus kräftig gefärbten Pflanzen.'
@@ -94,6 +86,7 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'bones',
 		title: { en: 'Bones and joints', de: 'Knochen und Gelenke' },
+		short: { en: 'Bones', de: 'Knochen' },
 		lead: {
 			en: 'Calcium and vitamins D and K keep bones dense; vitamin C makes the collagen in tendons.',
 			de: 'Calcium und die Vitamine D und K halten die Knochen dicht; Vitamin C bildet das Kollagen in Sehnen.'
@@ -102,12 +95,33 @@ export const BENEFITS: Benefit[] = [
 	{
 		id: 'skin',
 		title: { en: 'Skin', de: 'Haut' },
+		short: { en: 'Skin', de: 'Haut' },
 		lead: {
 			en: 'Vitamin C, vitamin E, carotenoids and zinc protect and repair skin.',
 			de: 'Vitamin C, Vitamin E, Carotinoide und Zink schützen und reparieren die Haut.'
 		}
+	},
+	{
+		id: 'sides',
+		title: { en: 'Side dishes', de: 'Beilagen' },
+		short: { en: 'Side dishes', de: 'Beilagen' },
+		lead: {
+			en: 'Fill half the plate with vegetables and a quarter with grains, potatoes or legumes.',
+			de: 'Fülle den halben Teller mit Gemüse und ein Viertel mit Getreide, Kartoffeln oder Hülsenfrüchten.'
+		}
+	},
+	{
+		id: 'spices',
+		title: { en: 'Spices', de: 'Gewürze' },
+		short: { en: 'Spices', de: 'Gewürze' },
+		lead: {
+			en: 'A teaspoon adds concentrated plant compounds for almost no calories. Use them daily.',
+			de: 'Ein Teelöffel liefert konzentrierte Pflanzenstoffe für fast keine Kalorien. Nutze sie täglich.'
+		}
 	}
 ];
+
+export const GOALS = BENEFITS.filter(({ id }) => id !== 'sides' && id !== 'spices');
 
 export const FOODS: Food[] = [
 	{
@@ -418,6 +432,7 @@ export const FOODS: Food[] = [
 		name: { en: 'Lentils', de: 'Linsen' },
 		vegan: true,
 		protein: 9,
+		plate: 'starches',
 		benefits: {
 			muscle: {
 				nutrient: { en: 'Plant protein', de: 'Pflanzenprotein' },
@@ -534,6 +549,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Basmati rice', de: 'Basmatireis' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Slower carbs', de: 'Langsamere Kohlenhydrate' },
@@ -547,6 +563,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Jasmine rice', de: 'Jasminreis' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Fast carbs', de: 'Schnelle Kohlenhydrate' },
@@ -560,6 +577,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Parboiled rice', de: 'Parboiled-Reis' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Carbs, B vitamins', de: 'Kohlenhydrate, B-Vitamine' },
@@ -573,6 +591,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Brown rice', de: 'Naturreis' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Fibre, magnesium', de: 'Ballaststoffe, Magnesium' },
@@ -586,6 +605,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Black rice', de: 'Schwarzer Reis' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Anthocyanins, fibre', de: 'Anthocyane, Ballaststoffe' },
@@ -599,6 +619,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Wild rice', de: 'Wildreis' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Protein, fibre', de: 'Protein, Ballaststoffe' },
@@ -612,6 +633,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Quinoa', de: 'Quinoa' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			fuel: {
 				nutrient: { en: 'Carbs, complete protein', de: 'Kohlenhydrate, vollständiges Protein' },
@@ -632,6 +654,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Couscous', de: 'Couscous' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Carbs', de: 'Kohlenhydrate' },
@@ -645,6 +668,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Bulgur', de: 'Bulgur' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Carbs, fibre', de: 'Kohlenhydrate, Ballaststoffe' },
@@ -658,6 +682,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Potatoes', de: 'Kartoffeln' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Carbs, potassium', de: 'Kohlenhydrate, Kalium' },
@@ -697,6 +722,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Sweet potatoes', de: 'Süßkartoffeln' },
 		vegan: true,
+		plate: 'starches',
 		benefits: {
 			fuel: {
 				nutrient: { en: 'Carbs', de: 'Kohlenhydrate' },
@@ -724,6 +750,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Beetroot', de: 'Rote Bete' },
 		vegan: true,
+		plate: 'vegetables',
 		benefits: {
 			fuel: {
 				nutrient: { en: 'Nitrate', de: 'Nitrat' },
@@ -751,6 +778,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Broccoli', de: 'Brokkoli' },
 		vegan: true,
+		plate: 'vegetables',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Vitamin C, vitamin K', de: 'Vitamin C, Vitamin K' },
@@ -764,6 +792,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Cauliflower', de: 'Blumenkohl' },
 		vegan: true,
+		plate: 'vegetables',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Vitamin C, fibre', de: 'Vitamin C, Ballaststoffe' },
@@ -777,6 +806,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Green beans', de: 'Grüne Bohnen' },
 		vegan: true,
+		plate: 'vegetables',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Fibre, vitamin K', de: 'Ballaststoffe, Vitamin K' },
@@ -790,6 +820,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Carrots', de: 'Karotten' },
 		vegan: true,
+		plate: 'vegetables',
 		benefits: {
 			sides: {
 				nutrient: { en: 'Beta-carotene', de: 'Beta-Carotin' },
@@ -1251,6 +1282,7 @@ export const FOODS: Food[] = [
 	{
 		name: { en: 'Leafy greens', de: 'Blattgemüse' },
 		vegan: true,
+		plate: 'vegetables',
 		benefits: {
 			brain: {
 				nutrient: { en: 'Folate, lutein', de: 'Folat, Lutein' },
@@ -1374,3 +1406,50 @@ export const FOODS: Food[] = [
 		}
 	}
 ];
+
+export function countGoals(food: Food) {
+	return GOALS.filter(({ id }) => food.benefits[id]).length;
+}
+
+/** Picks a small set of foods that together cover every goal, taking the most useful food first. */
+export function coverGoals(foods: Food[]) {
+	const picks: Food[] = [];
+	let open = GOALS;
+
+	while (open.length) {
+		const gain = (food: Food) => open.filter(({ id }) => food.benefits[id]).length;
+		const best = foods.reduce((a, b) => (gain(b) > gain(a) ? b : a));
+		if (!gain(best)) break;
+
+		picks.push(best);
+		open = open.filter(({ id }) => !best.benefits[id]);
+	}
+
+	return picks;
+}
+
+function normalize(text: string) {
+	const plain = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ß', 'ss');
+	return ` ${plain.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}`;
+}
+
+/** Names match anywhere so "reis" finds "Naturreis"; other text matches from the start of a word. */
+export function searchFoods(foods: Food[], query: string) {
+	const word = normalize(query);
+
+	const both = (text: Text) => LANGS.map((lang) => normalize(text[lang]));
+	const rank = ({ name, benefits }: Food) => {
+		const reasons = Object.values(benefits);
+		if (both(name).some((text) => text.includes(word.trim()))) return 0;
+		if (reasons.some(({ nutrient }) => both(nutrient).some((text) => text.includes(word))))
+			return 1;
+		if (reasons.some(({ why }) => both(why).some((text) => text.includes(word)))) return 2;
+		return 3;
+	};
+
+	return foods
+		.map((food) => ({ food, rank: rank(food) }))
+		.filter((match) => match.rank < 3)
+		.sort((a, b) => a.rank - b.rank)
+		.map(({ food }) => food);
+}
