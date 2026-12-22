@@ -44,6 +44,15 @@ Use conventional commit messages like 'feat:', 'fix:', 'chore:', ...
 Use `package.json` scripts over `pnpx` and `npx` commands.
 Validate your changes with `pnpm run check`.
 
+## Running with Fake Data
+
+Use `pnpm run dev:fake` to run and check the app; it needs no `.env` or Garmin key and never touches the real data. It prints the URL and the password for the login page. Pass `--port <port>` to choose a port.
+
+- `--scenario default`: a year of generated activities, vitals and weight.
+- `--scenario empty`: a new account without data, for empty states.
+
+The fake Garmin API lives in `scripts/fake-garmin`; restart after editing it. When you add or remove a Garmin endpoint or start using another response field, update it in the same change. Requests without fake data fail with a 501 and are logged. Never copy real Garmin data into it, as the repository is public.
+
 ## Removing Features
 
 Free resources that are no longer used. When removing a chart or feature, also remove the data fetching, queries and API calls behind it, even if the data is simply left unused.
