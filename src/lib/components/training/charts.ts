@@ -135,8 +135,8 @@ export const ZONES = [
 ] as const;
 
 export const EFFECTS = [
-	{ label: 'Aerobic', color: ACCENT },
-	{ label: 'Anaerobic', color: '#222222' }
+	{ label: 'Aerobic', color: 'var(--color-brass)' },
+	{ label: 'Anaerobic', color: ACCENT }
 ] as const;
 
 export const formatHoursMinutes = (seconds: number) => {
@@ -192,9 +192,9 @@ export function intensityChart(rows: Intensity['intensity']) {
 				? []
 				: [
 						ruleY([goal], {
-							stroke: chartTheme.foreground,
+							stroke: 'var(--color-brass)',
 							strokeDasharray: '4 3',
-							strokeOpacity: 0.8
+							strokeWidth: 2
 						})
 					])
 		],

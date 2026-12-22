@@ -1,7 +1,50 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/figtree';
 
 @theme static {
+	--font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+	--color-ink: #17222b;
+	--color-ash: #53616b;
+	--color-line: #dde3e6;
+	--color-line-strong: #bcc7cd;
+	--color-mist: #e8edef;
+	--color-plate: #ffc61a;
+	--color-brass: #b58100;
+	--color-accent: var(--color-ink);
+	--color-bad: #b4231f;
+	--color-good: #0b7a45;
+	--radius-slab: 4px;
+}
+
+:root {
+	color-scheme: light;
+	--ts-chart-tooltip-background: var(--color-ink);
+	--ts-chart-tooltip-color: #ffffff;
+	--ts-chart-tooltip-border: none;
+	--ts-chart-tooltip-border-radius: var(--radius-slab);
+	--ts-chart-tooltip-shadow: none;
+	--ts-chart-tooltip-font: 500 13px/1.45 var(--font-sans);
+}
+
+body {
+	@apply bg-mist font-sans text-ink antialiased;
+}
+
+body:has(.food-theme) {
+	@apply bg-white;
+}
+
+body:has(.login-theme) {
+	@apply bg-plate;
+}
+
+:focus-visible {
+	@apply outline-2 outline-offset-2 outline-ink;
+}
+
+/** The food page keeps its own look: these are the tokens it was designed with. */
+.food-theme {
 	--font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 	--color-ink: #222222;
 	--color-ash: #6a6a6a;
@@ -9,24 +52,18 @@
 	--color-line-strong: #dddddd;
 	--color-mist: #f7f7f7;
 	--color-accent: #ff385c;
-	--color-accent-ink: #d70466;
-	--color-good: #008a05;
+
+	@apply font-sans text-ink;
 }
 
-:root {
-	color-scheme: light;
-	--ts-chart-tooltip-background: #ffffff;
-	--ts-chart-tooltip-color: #222222;
-	--ts-chart-tooltip-border: none;
-	--ts-chart-tooltip-border-radius: 12px;
-	--ts-chart-tooltip-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
-	--ts-chart-tooltip-font: 500 13px/1.45 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+/** Archivo at full width, like the lettering cast into a weight plate. */
+@utility font-cast {
+	font-stretch: 125%;
+	font-weight: 800;
+	letter-spacing: -0.025em;
 }
 
-body {
-	@apply bg-white font-sans text-ink antialiased;
-}
-
-:focus-visible {
-	@apply outline-2 outline-offset-2 outline-ink;
+/** Paints the background to both window edges without causing horizontal scroll. */
+@utility bleed-plate {
+	border-image: conic-gradient(var(--color-plate) 0 0) fill 0 / 0 / 0 100vw;
 }

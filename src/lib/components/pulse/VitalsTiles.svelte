@@ -38,7 +38,7 @@
 	</p>
 {/if}
 
-<div class="grid gap-3 md:grid-cols-2 lg:grid-cols-6">
+<div class="grid gap-1 md:grid-cols-2 lg:grid-cols-6">
 	<Tile
 		label="Resting heart rate"
 		value={show(vitals.restingHr.value)}
@@ -48,7 +48,7 @@
 		{#snippet detail()}
 			7-day avg {show(vitals.restingHr.sevenDayAvg)} bpm
 			{#if restingDelta != null && restingDelta !== 0}
-				<span class={restingDelta > 0 ? 'text-accent-ink' : 'text-good'}>
+				<span class={restingDelta > 0 ? 'text-bad' : 'text-good'}>
 					({signed(restingDelta)})
 				</span>
 			{/if}

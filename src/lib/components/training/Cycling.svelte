@@ -59,7 +59,7 @@
 		description="Cycling activities from the last 12 months appear here."
 	/>
 {:else}
-	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+	<div class="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
 		<Tile label="Rides" value={formatNumber(data.rides.length)}>
 			{#snippet detail()}{indoorCount} indoor{/snippet}
 		</Tile>
@@ -83,7 +83,7 @@
 		<Tile label="Time in the saddle" value={formatDuration(total((r) => r.movingSeconds))} />
 	</div>
 
-	<div class="mt-3 grid gap-3 md:grid-cols-2">
+	<div class="mt-1 grid gap-1 md:grid-cols-2">
 		<Panel title="Time in heart rate zones (%)">
 			<Chart
 				definition={zoneShareChart(data.zones)}
@@ -119,7 +119,7 @@
 		</Panel>
 	</div>
 
-	<div class="mt-3">
+	<div class="mt-1">
 		<Table caption="Longest rides" {columns}>
 			{#each longest as ride (ride.date + ride.distance)}
 				<tr>

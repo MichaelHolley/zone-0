@@ -39,7 +39,7 @@
 		description="Strength training activities from the last 12 months appear here."
 	/>
 {:else}
-	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+	<div class="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
 		<Tile label="Sessions" value={formatNumber(data.sessions.length)}>
 			{#snippet detail()}{formatNumber(data.sessions.length / data.consistency.totalWeeks, 1)} per week{/snippet}
 		</Tile>
@@ -58,7 +58,7 @@
 		</Tile>
 	</div>
 
-	<div class="mt-3 grid gap-3 md:grid-cols-2">
+	<div class="mt-1 grid gap-1 md:grid-cols-2">
 		<Panel title="Session duration (min)">
 			<Chart
 				definition={sessionTrendChart(
@@ -84,7 +84,7 @@
 		</Panel>
 	</div>
 
-	<div class="mt-3">
+	<div class="mt-8">
 		<p class="mb-3 text-sm text-ash">
 			Choose a workout type or add your own. Types are saved here, not sent to Garmin.
 		</p>
@@ -115,7 +115,7 @@
 			<button
 				type="button"
 				onclick={() => (visibleCount += 5)}
-				class="mx-auto mt-3 block rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium text-ink transition-colors hover:border-ink active:scale-[0.97]"
+				class="mx-auto mt-5 block rounded-full border-2 border-line-strong px-5 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink active:scale-[0.97]"
 			>
 				Show 5 more
 			</button>

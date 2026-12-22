@@ -2,7 +2,7 @@
 	let { title, description }: { title: string; description: string } = $props();
 </script>
 
-<div class="rounded-2xl border border-dashed border-line-strong px-6 py-12 text-center">
-	<p class="font-semibold">{title}</p>
+<div class="rounded-slab border-2 border-dashed border-line-strong px-6 py-12 text-center">
+	<p class="font-bold">{title}</p>
 	<p class="mt-1 text-sm text-ash">{description}</p>
 </div>

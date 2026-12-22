@@ -76,7 +76,7 @@
 							point.weight < point.previousWeight
 								? 'var(--color-good)'
 								: point.weight > point.previousWeight
-									? 'var(--color-red-600)'
+									? 'var(--color-bad)'
 									: chartTheme.foreground,
 						strokeWidth: 3
 					})
@@ -117,7 +117,7 @@
 	/>
 {:else}
 	<div
-		class={['grid gap-3 sm:grid-cols-2', body.current.bmi ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}
+		class={['grid gap-1 sm:grid-cols-2', body.current.bmi ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}
 	>
 		<Tile
 			label="Current weight"
@@ -151,7 +151,7 @@
 		{/if}
 	</div>
 
-	<Panel title="Weight ({unit})" class="mt-3">
+	<Panel title="Weight ({unit})" class="mt-1">
 		{#snippet aside()}
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ash">
 				<p class="flex items-center gap-2">
@@ -178,7 +178,7 @@
 				<span class="w-5 border-t-[3px] border-good"></span> Decrease
 			</span>
 			<span class="flex items-center gap-2">
-				<span class="w-5 border-t-[3px] border-red-600"></span> Increase
+				<span class="w-5 border-t-[3px] border-bad"></span> Increase
 			</span>
 			<span class="flex items-center gap-2">
 				<span class="w-5 border-t-[3px] border-ash"></span> Unchanged

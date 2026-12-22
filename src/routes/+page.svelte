@@ -15,7 +15,7 @@
 <PageHeader title="Pulse" subtitle={formatLongDate(profile.today)} />
 <SyncNotice timeZone={profile.timeZone} />
 
-<div class="space-y-14">
+<div class="space-y-20">
 	<Section
 		title="Vitals"
 		description="Today's values with the last 4 weeks below"

@@ -5,11 +5,14 @@
 	import Nav from '#lib/components/Nav.svelte';
 
 	let { children } = $props();
+
+	const THEMES: Record<string, string> = { '/food': 'food-theme', '/login': 'login-theme' };
+	const theme = $derived(THEMES[page.route.id ?? '']);
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 {#if page.route.id !== '/login'}<Nav />{/if}
-<main class="mx-auto max-w-6xl px-4 pt-10 pb-20 md:px-8">
+<main class={['mx-auto max-w-6xl px-4 pt-10 pb-20 md:px-8', theme]}>
 	{@render children()}
 </main>

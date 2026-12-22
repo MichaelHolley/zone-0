@@ -25,7 +25,7 @@
 			aria-pressed={value === option}
 			onclick={() => (value = option)}
 			class={[
-				'inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors active:scale-[0.97]',
+				'inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors active:scale-[0.97]',
 				value === option
 					? 'border-ink bg-ink text-white'
 					: 'border-line-strong text-ink hover:border-ink'
