@@ -135,7 +135,7 @@ export const ZONES = [
 ] as const;
 
 export const EFFECTS = [
-	{ label: 'Aerobic', color: 'var(--color-brass)' },
+	{ label: 'Aerobic', color: 'var(--color-amber)' },
 	{ label: 'Anaerobic', color: ACCENT }
 ] as const;
 
@@ -192,7 +192,7 @@ export function intensityChart(rows: Intensity['intensity']) {
 				? []
 				: [
 						ruleY([goal], {
-							stroke: 'var(--color-brass)',
+							stroke: 'var(--color-amber)',
 							strokeDasharray: '4 3',
 							strokeWidth: 2
 						})
@@ -210,7 +210,7 @@ export function intensityChart(rows: Intensity['intensity']) {
 
 export function effectChart(rows: Intensity['trainingEffect']) {
 	return defineChart({
-		marks: [lineY(rows, { x: 'week', y: 'value', z: 'kind', color: 'kind', strokeWidth: 1.75 })],
+		marks: [lineY(rows, { x: 'week', y: 'value', z: 'kind', color: 'kind', strokeWidth: 2.5 })],
 		scales: {
 			x: weekAxis,
 			y: {

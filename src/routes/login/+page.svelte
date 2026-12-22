@@ -39,7 +39,7 @@
 			class="mt-2 block w-full rounded-slab border-2 border-ink bg-white px-4 py-3 text-base aria-invalid:border-bad"
 		/>
 		{#if form?.incorrect}
-			<p id="password-error" class="mt-2 text-sm font-semibold text-bad">
+			<p id="password-error" class="mt-2 text-sm font-semibold">
 				That password is incorrect. Check it and try again.
 			</p>
 		{/if}
