@@ -5,6 +5,10 @@ export const variables = defineEnvVars({
 		description: 'Garmin Connect Personal API key, exchanged for short-lived access tokens',
 		schema: (value) => value?.trim() || undefined
 	},
+	GARMIN_BASE_URL: {
+		description: 'Garmin API server; only overridden to develop against fake data',
+		schema: (value) => value?.trim() || 'https://personal.connectapi.garmin.com'
+	},
 	AUTH_PASSWORD: {
 		description: 'Shared password for signing in to the dashboard; changing it signs everyone out',
 		schema: (value) => value || undefined

@@ -33,4 +33,6 @@ pnpm install
 pnpm run dev
 ```
 
+To run the app without a Garmin key, use `pnpm run dev:fake`. It serves a year of generated data and prints the password to sign in with.
+
 Use `pnpm run check` and `pnpm run lint` to validate changes.

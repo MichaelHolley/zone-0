@@ -1,10 +1,9 @@
 import { error } from '@sveltejs/kit';
 import createClient, { type Middleware } from 'openapi-fetch';
-import { GARMIN_API_KEY } from '$app/env/private';
+import { GARMIN_API_KEY, GARMIN_BASE_URL } from '$app/env/private';
 import type { paths } from './schema';
 
-const BASE_URL = 'https://personal.connectapi.garmin.com';
-const TOKEN_URL = `${BASE_URL}/personalapitoken-service/personal-api/personal-api-key/token`;
+const TOKEN_URL = `${GARMIN_BASE_URL}/personalapitoken-service/personal-api/personal-api-key/token`;
 const FALLBACK_TOKEN_TTL_MS = 30 * 60_000;
 const EXPIRY_MARGIN_MS = 60_000;
 
@@ -72,7 +71,7 @@ const auth: Middleware = {
 	}
 };
 
-export const garmin = createClient<paths>({ baseUrl: BASE_URL });
+export const garmin = createClient<paths>({ baseUrl: GARMIN_BASE_URL });
 garmin.use(auth);
 
 export function unwrap<T>(result: { data?: T; error?: unknown; response: Response }): T {
