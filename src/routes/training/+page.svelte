@@ -23,7 +23,7 @@
 			<WeeklyVolume system={profile.measurementSystem} />
 		</Section>
 
-		<Section title="Intensity and load" skeletonHeight={440}>
+		<Section title="Intensity and load" skeletonHeight={660}>
 			<IntensityLoad />
 		</Section>
 	</section>

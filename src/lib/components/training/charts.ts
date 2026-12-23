@@ -32,7 +32,7 @@ import type {
 	getStrength,
 	getWeeklyVolume
 } from '#lib/remote/training.remote.js';
-import { SPORT_COLOR, SPORTS, type Sport } from '#lib/sport.js';
+import { SPORT_COLOR, SPORT_LABEL, SPORTS, type Sport } from '#lib/sport.js';
 import { sum } from '#lib/stats.js';
 
 type Resolved<T extends (...args: never[]) => Promise<unknown>> = Awaited<ReturnType<T>>;
@@ -98,8 +98,10 @@ export function volumeRows(
 	});
 }
 
-export const sportsWithData = (rows: VolumeRow[]): Sport[] =>
-	SPORTS.filter((sport) => rows.some((row) => row.sport === sport && row.value > 0));
+export const sportLegend = (rows: VolumeRow[]) =>
+	SPORTS.filter((sport) => rows.some((row) => row.sport === sport && row.value > 0)).map(
+		(sport) => ({ label: SPORT_LABEL[sport], color: SPORT_COLOR[sport] })
+	);
 
 function formatVolume(value: number, metric: VolumeMetric, system: MeasurementSystem) {
 	if (metric === 'duration') return `${formatNumber(value, 1)} h`;
@@ -107,7 +109,7 @@ function formatVolume(value: number, metric: VolumeMetric, system: MeasurementSy
 	return `${formatNumber(value)} ${value === 1 ? 'workout' : 'workouts'}`;
 }
 
-export function volumeChart(rows: VolumeRow[], metric: VolumeMetric, system: MeasurementSystem) {
+function sportBars(rows: VolumeRow[], format: (value: number) => string) {
 	return defineChart({
 		marks: [
 			barY(
@@ -121,10 +123,16 @@ export function volumeChart(rows: VolumeRow[], metric: VolumeMetric, system: Mea
 		tooltip: {
 			use: tooltip,
 			format: (p) =>
-				`${weekLabel(p.datum.week)}\n${sportLabel(p.datum.sport)} ${formatVolume(p.datum.value, metric, system)}`
+				`${weekLabel(p.datum.week)}\n${sportLabel(p.datum.sport)} ${format(p.datum.value)}`
 		}
 	});
 }
+
+export const volumeChart = (rows: VolumeRow[], metric: VolumeMetric, system: MeasurementSystem) =>
+	sportBars(rows, (value) => formatVolume(value, metric, system));
+
+export const loadChart = (rows: Intensity['load']) =>
+	sportBars(rows, (value) => `load ${formatNumber(value)}`);
 
 export const ZONES = [
 	{ zone: 1, label: 'Zone 1', color: '#dddddd' },
@@ -165,20 +173,6 @@ export function zonesChart(rows: Intensity['zones']) {
 			use: tooltip,
 			format: (p) =>
 				`${weekLabel(p.datum.week)}\nZone ${p.datum.zone} ${formatHoursMinutes(p.datum.seconds)}`
-		}
-	});
-}
-
-export function loadChart(rows: Intensity['load']) {
-	return defineChart({
-		marks: [
-			barY(rows, { x: 'week', y: 'load', fill: ACCENT, fillOpacity: 0.85, radius: { end: 2 } })
-		],
-		scales: barScales(rows),
-		theme: chartTheme,
-		tooltip: {
-			use: tooltip,
-			format: (p) => `${weekLabel(p.datum.week)}\nLoad ${formatNumber(p.datum.load)}`
 		}
 	});
 }

@@ -15,7 +15,7 @@ import {
 	getStrengthWorkoutTypes,
 	saveStrengthWorkoutType
 } from '#lib/server/strength-workout-types.js';
-import { SPORTS } from '#lib/sport.js';
+import { SPORTS, type Sport } from '#lib/sport.js';
 import { average, sum } from '#lib/stats.js';
 
 const rideKind = (typeKey = '') =>
@@ -54,6 +54,14 @@ const zoneSeconds = (activities: Activity[]) =>
 		zone,
 		seconds: sum(activities.map((a) => a[`hrTimeInZone_${zone}`] ?? 0))
 	}));
+
+/** Garmin's own training load is missing for most activities, including all strength sessions. */
+const sportLoad = (activities: Activity[], sport: Sport) =>
+	sum(
+		zoneSeconds(activities.filter((a) => sportOf(a) === sport)).map(
+			({ zone, seconds }) => (zone * seconds) / 60
+		)
+	);
 
 export const getWeeklyVolume = query(async () => {
 	const { activities, weeks, weekOf } = await lastYear();
@@ -98,20 +106,27 @@ export const getIntensityAndLoad = query(async () => {
 		);
 		return {
 			week: utcDate(week),
-			zones: HR_ZONES.map((zone) => ({
-				zone,
-				seconds: sum(inWeek.map((a) => a[`hrTimeInZone_${zone}`] ?? 0))
-			})),
-			load: sum(inWeek.map((a) => a.activityTrainingLoad ?? 0)),
+			zones: zoneSeconds(inWeek),
+			load: SPORTS.map((sport) => ({ sport, value: sportLoad(inWeek, sport) })),
 			intensity: intensityByWeek.get(week) ?? { minutes: 0, goal: null },
 			aerobicEffect: average(aerobic),
 			anaerobicEffect: average(anaerobic)
 		};
 	});
 
+	const between = (from: IsoDate, to: IsoDate) =>
+		activities.filter((a) => activityDate(a) >= from && activityDate(a) <= to);
+	const last7Days = between(addDays(today, -6), today);
+	const previous4Weeks = between(addDays(today, -34), addDays(today, -7));
+
 	return {
 		zones: rows.flatMap(({ week, zones }) => zones.map((z) => ({ week, ...z }))),
-		load: rows.map(({ week, load }) => ({ week, load })),
+		load: rows.flatMap(({ week, load }) => load.map((l) => ({ week, ...l }))),
+		recentLoad: SPORTS.map((sport) => ({
+			sport,
+			last7Days: sportLoad(last7Days, sport),
+			usualWeek: sportLoad(previous4Weeks, sport) / 4
+		})).filter((row) => row.last7Days > 0 || row.usualWeek > 0),
 		intensity: rows.map(({ week, intensity }) => ({ week, ...intensity })),
 		trainingEffect: rows.flatMap(({ week, aerobicEffect, anaerobicEffect }) => [
 			{ week, kind: 'Aerobic', value: aerobicEffect },

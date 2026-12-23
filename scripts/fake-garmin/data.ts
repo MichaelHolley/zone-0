@@ -173,7 +173,6 @@ function heartRateMetrics(workout: Workout, random: ReturnType<typeof randomFor>
 		anaerobicTrainingEffect: isStrength ? random(0.4, 2.2) : effort > 0.6 ? random(0.5, 2.8) : 0,
 		trainingEffectLabel:
 			effort < 0.2 ? 'RECOVERY' : isStrength ? 'UNKNOWN' : effort > 0.65 ? 'TEMPO' : 'AEROBIC_BASE',
-		activityTrainingLoad: minutes * effort * 2.4,
 		moderateIntensityMinutes: Math.round(minutes * (effort > 0.6 ? 0.3 : effort)),
 		vigorousIntensityMinutes: effort > 0.45 ? Math.round(minutes * (effort - 0.15)) : 0,
 		...heartRateZones(effort, minutes * 60)
