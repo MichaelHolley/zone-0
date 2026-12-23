@@ -2,11 +2,10 @@
 	import { Chart } from '@tanstack/charts/svelte';
 	import type { MeasurementSystem } from '#lib/format.js';
 	import { getWeeklyVolume } from '#lib/remote/training.remote.js';
-	import { SPORT_COLOR, SPORT_LABEL } from '#lib/sport.js';
 	import {
 		METRICS,
 		METRIC_LABEL,
-		sportsWithData,
+		sportLegend,
 		volumeChart,
 		volumeRows,
 		type VolumeMetric
@@ -22,10 +21,7 @@
 	let metric = $state<VolumeMetric>('duration');
 
 	const rows = $derived(volumeRows(data, metric, system));
-	const sports = $derived(sportsWithData(rows));
-	const legend = $derived(
-		sports.map((sport) => ({ label: SPORT_LABEL[sport], color: SPORT_COLOR[sport] }))
-	);
+	const legend = $derived(sportLegend(rows));
 </script>
 
 <Panel>
@@ -38,7 +34,7 @@
 		/>
 		<Legend items={legend} />
 	</div>
-	{#if sports.length === 0}
+	{#if legend.length === 0}
 		<EmptyState
 			title="No {METRIC_LABEL[metric].toLowerCase()} recorded"
 			description="Nothing to show for this metric in the last 12 months."
