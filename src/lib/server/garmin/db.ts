@@ -37,6 +37,9 @@ export function database(): DatabaseSync {
 			activityId INTEGER PRIMARY KEY,
 			workoutTypeId INTEGER NOT NULL
 		);
+		CREATE TABLE IF NOT EXISTS sick_days (
+			date TEXT PRIMARY KEY
+		);
 	`);
 	return db;
 }

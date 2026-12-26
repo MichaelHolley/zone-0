@@ -87,8 +87,18 @@ const longDateFormat = new Intl.DateTimeFormat(LOCALE, {
 	year: 'numeric',
 	timeZone: 'UTC'
 });
+const monthFormat = new Intl.DateTimeFormat(LOCALE, {
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC'
+});
+const weekdayFormat = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', timeZone: 'UTC' });
 
 export const utcDate = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`);
 export const formatDay = (iso: string) => dayFormat.format(utcDate(iso));
 export const formatShortDate = (date: Date) => shortDateFormat.format(date);
 export const formatLongDate = (iso: string) => longDateFormat.format(utcDate(iso));
+export const formatDateRange = (start: string, end: string) =>
+	longDateFormat.formatRange(utcDate(start), utcDate(end));
+export const formatMonth = (date: Date) => monthFormat.format(date);
+export const formatWeekday = (date: Date) => weekdayFormat.format(date);

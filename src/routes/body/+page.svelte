@@ -2,6 +2,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import FitnessAge from '#lib/components/body/FitnessAge.svelte';
+	import SickDays from '#lib/components/body/SickDays.svelte';
 	import WeightOverview from '#lib/components/body/WeightOverview.svelte';
 	import { getProfile } from '#lib/remote/profile.remote.js';
 
@@ -27,5 +28,13 @@
 			Vigorous activity is exercise intense enough that you can only say a few words before pausing
 			for breath, such as running or fast cycling. Garmin estimates it from your heart rate.
 		</p>
+	</Section>
+
+	<Section
+		title="Sick days"
+		description="Tick the days you were sick. Totals cover the last 12 months."
+		skeletonHeight={440}
+	>
+		<SickDays today={profile.today} firstDayOfWeek={profile.firstDayOfWeek} />
 	</Section>
 </div>
